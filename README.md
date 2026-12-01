@@ -85,15 +85,42 @@ Running it end to end writes:
 .
 ├── data/
 │   ├── DSI_kickstarterscrape_dataset.csv   # raw Kaggle file (git-ignored, download yourself)
-│   └── processed/                          # written by the notebook (git-ignored)
-├── figures/                                # EDA charts, committed
+│   └── processed/                          # written by the prep notebook (git-ignored)
+├── figures/
+│   ├── *.png                               # Milestone 2 EDA charts
+│   ├── milestone3/                         # model comparison, SHAP, PDP
+│   └── milestone4/                         # threshold, peer benchmark, what-if
 ├── notebooks/
-│   └── kickstarter_data_prep_and_eda.ipynb # Tasks 1–5, end to end
+│   ├── kickstarter_data_prep_and_eda.ipynb     # Milestones 1–2
+│   ├── kickstarter_modeling.ipynb              # Milestone 3, Tasks 1–6
+│   └── kickstarter_recommendations.ipynb       # Milestone 4, Tasks 1–6
+├── src/
+│   ├── data_setup.py             # feature policy, splits, CV, leakage controls
+│   ├── milestone3_modeling.py    # baselines → tuning → comparison → SHAP
+│   ├── recommender.py            # risk tiers, peer benchmarks, what-if, counterfactuals
+│   ├── milestone4_analysis.py    # Milestone 4 run, writes reports/ + figures/milestone4
+│   └── build_notebooks.py        # builds + executes the two notebooks from the artifacts
+├── app/streamlit_app.py          # interactive prototype (Milestone 4 Task 5)
+├── models/                       # final_model.joblib + cached searches (git-ignored)
+├── reports/                      # metrics JSON/CSV, example recommendations, final report
 ├── requirements.txt
 └── README.md
 ```
 
-All logic lives in the notebook; there is no separate `scripts/` package to keep in sync with it.
+Milestones 1–2 live entirely in their notebook. Milestones 3–4 keep the heavy computation in `src/`
+so it is reproducible and testable; the two notebooks load the saved artifacts and carry the
+write-ups, which also keeps them fast to re-run.
+
+### Reproducing the Milestone 3–4 pipeline
+
+```bash
+python3.11 -m venv .venv && .venv/bin/pip install -r requirements.txt
+brew install libomp                                        # XGBoost/LightGBM on macOS
+PYTHONPATH=src .venv/bin/python src/milestone3_modeling.py  # ~20 min first run, cached after
+PYTHONPATH=src .venv/bin/python src/milestone4_analysis.py  # ~1 min
+PYTHONPATH=src .venv/bin/python src/build_notebooks.py      # re-executes both notebooks
+PYTHONPATH=src .venv/bin/streamlit run app/streamlit_app.py # prototype
+```
 
 ---
 
@@ -261,43 +288,108 @@ Goal × Category terms over plain logistic regression.
 
 ---
 
-## 🧠 Model Development *(Milestone 3, in progress)*
+## 🧠 Model Development *(Milestone 3 — complete)*
 
-Plan:
-- Stratified 80/20 train/test split — **already built**, in `data/processed/train_encoded.csv` and
-  `test_encoded.csv`, with all encoders and scalers fitted on the training split only.
-- Baseline: Logistic Regression; compare with KNN, Random Forest, and XGBoost.
-- Headline models use **launch-time features only**. Separately, run a leakage *ablation* that adds
-  `updates` back in — not as a candidate model, but to quantify how much the original ~80% benchmark
-  owed to post-launch information.
-- Replace the single split with cross-validation before reporting final numbers, so results do not
-  hinge on one partition.
-- Tune with `GridSearchCV`; explain with feature importance and SHAP.
+Notebook: `notebooks/kickstarter_modeling.ipynb`. Code: `src/data_setup.py`, `src/milestone3_modeling.py`.
+
+- **Splits.** Stratified 70/15/15 train/validation/test (success rate 0.547 in all three) plus a
+  **chronological** split by `launch_date` as a harder, forward-looking test. Model selection runs
+  on 5-fold `StratifiedKFold` over the training split.
+- **Leakage control.** Scaling and one-hot encoding sit inside a `Pipeline`, so they fit on
+  training folds only; the rare-subcategory grouping map is counted on train and replayed on
+  validation/test; the post-launch columns `updates` and `update_frequency` are dropped outright,
+  which is what the original ~80% benchmark had been leaning on.
+- **Feature selection.** Mutual information, L1 logistic regression, and RFECV, plus an ablation of
+  the engineered extras (Goal × Category interactions, grouped rare subcategories).
+- **Models.** Majority-class and logistic-regression baselines; Random Forest, XGBoost and LightGBM
+  each tuned with `RandomizedSearchCV` on ROC-AUC. The target is near balanced (~55% success), so
+  class weights were tested and SMOTE was not needed.
+- **Interpretability.** Gain importance, SHAP (global summary, global bar, single-campaign
+  waterfall), partial dependence, and an automated check that SHAP directions agree with the
+  Milestone 2 EDA — all four checks pass.
 
 ---
 
 ## 📈 Results & Key Findings
 
-| Model | Accuracy | Precision | Recall | F1 | ROC-AUC |
-|-------|----------|-----------|--------|----|---------|
-| Logistic Regression | | | | | |
-| KNN | | | | | |
-| Random Forest | | | | | |
-| XGBoost | | | | | |
+**Validation split (cross-validated ROC-AUC drives selection):**
+
+| Model | CV ROC-AUC | Accuracy | Precision | Recall | F1 | ROC-AUC |
+|-------|-----------|----------|-----------|--------|----|---------|
+| Majority class | — | 0.547 | 0.547 | 1.000 | 0.707 | 0.500 |
+| Logistic Regression | 0.762 | 0.705 | 0.710 | 0.779 | 0.743 | 0.759 |
+| Random Forest (tuned) | 0.767 | 0.705 | 0.716 | 0.764 | 0.739 | 0.757 |
+| **XGBoost (tuned)** | **0.777** | 0.712 | 0.711 | 0.796 | 0.751 | 0.772 |
+| LightGBM (tuned) | 0.775 | 0.708 | 0.708 | 0.793 | 0.748 | 0.768 |
+
+**Selected model: tuned XGBoost**, refit on train+validation and scored once on the held-out test
+set: **accuracy 0.702, precision 0.699, recall 0.799, F1 0.745, ROC-AUC 0.768, average precision
+0.781**. Retrained on the chronological split it reaches **ROC-AUC 0.789** on later campaigns, so
+the result is not an artefact of the random partition.
+
+**What the model learned**
+
+- **Goal size dominates.** `goal_log` is a top-two SHAP feature and its effect is strongly negative
+  (SHAP ↔ value correlation −0.92), with the goal-relative features
+  `backers_needed_at_mean_reward` and `reward_min_to_goal` right behind.
+- **Reward design is the other big lever.** `tiers_per_week` is the largest SHAP contributor and
+  `n_reward_tiers` third, both positive (+0.90).
+- **Duration matters least of the three** and is mildly negative (−0.15) once the goal is known.
+- **Gradient boosting beats logistic regression by only ~1.5 AUC points**, and the engineered
+  interactions moved the linear model by under 0.002 — most of the signal here is close to linear.
+
+---
+
+## 🎯 Risk Flags & Recommendations *(Milestone 4 — complete)*
+
+Notebook: `notebooks/kickstarter_recommendations.ipynb`. Code: `src/recommender.py`,
+`src/milestone4_analysis.py`. Prototype: `app/streamlit_app.py`.
+
+- **At-risk definition.** The cutoff is read off the Precision–Recall curve of the *failure*
+  problem: the most generous cutoff whose flags are still ≥80% real failures lands at
+  **P(success) < 0.43**. On the test set that flags 30% of campaigns, **75% of which really failed**
+  against a 45% base failure rate. Tiers: High risk < 0.43, Medium risk < 0.60, Low risk above.
+- **Actionable vs fixed.** Only goal, duration, reward-tier count, reward prices and launch timing
+  become recommendations, each bounded (duration 1–60 days, goal never below \$500 or below 60% of
+  the creator's own goal). Category, subcategory, state and launch year are context. Derived
+  columns are recomputed from the knobs so a what-if change propagates coherently.
+- **Peer benchmarking.** Nearest-neighbour matching against *successful* campaigns in the same
+  subcategory (falling back to category) produces lines like “Successful Board & Card Games
+  campaigns similar to yours average a \$8,486 goal over 47 days with 9 reward tiers; yours is
+  \$25,000 over 60 days with 4 tiers.”
+- **What-if and counterfactuals.** One-feature sensitivity curves, plus a beam search over a
+  bounded discrete grid that finds the smallest realistic change set clearing the risk zone — the
+  job DiCE does, implemented directly so the bounds are enforced inside the search.
+- **Evaluation.** Across 40 sampled at-risk test campaigns: **median 2 changes**, mean predicted
+  gain **+46 percentage points**, all 40 lifted above the cutoff and 97.5% past the stretch target.
+  Zero bound violations, zero contradictory change sets. Reward-tier count was the top lever for
+  31 of 40 campaigns. Every recommended goal change lowers the goal and every duration change
+  shortens the campaign, matching the Milestone 2 EDA.
+- **Honest caveat.** These are *predicted* probabilities learned from 2009–2012 correlations.
+  Following a recommendation raises the prediction; it does not guarantee funding. Full discussion
+  in `reports/final_report.md`.
 
 ---
 
 ## 🚀 Next Steps
 
-- Finish the modeling notebook and fill in the results table above.
-- Build the recommendation prototype for at-risk campaigns — most of the actionable levers it will
-  use (goal, duration, tier count) are the features the EDA already ranked.
-- Test a hard upper clip on `goal` to handle the $21.47M overflow sentinel.
-- Limitations to address:
-  - **Association, not causation.** More reward tiers correlate with success, but most plausibly as
-    a proxy for creator preparation. Recommendations must be framed accordingly.
-  - **Single split.** Current numbers would rest on one partition; move to cross-validation.
-  - **Era.** The data stops in mid-2012.
+- Refresh with post-2012 Kickstarter data and re-check whether the same drivers hold.
+- Add pre-launch signals the dataset lacks: video present, description length/readability, creator
+  history, social reach.
+- Calibrate probabilities (Platt or isotonic) so the risk tiers carry an honest absolute meaning.
+- Validate causally — an A/B or quasi-experimental study on goal and reward-tier choices — before
+  presenting any of this as guidance rather than benchmarking.
+- Add a money-raised objective so goal-reduction advice is traded off against the funds a creator
+  actually needs.
+- Test a hard upper clip on `goal` to handle the \$21.47M overflow sentinel.
+
+Known limitations, carried forward:
+
+- **Association, not causation.** More reward tiers correlate with success, most plausibly as a
+  proxy for creator preparation. Recommendations are framed accordingly.
+- **Era.** The data stops in mid-2012.
+- **Ceiling.** The strongest real-world drivers (video, audience, press, product appeal) are not in
+  the data, which caps accuracy around the high-0.7s AUC seen here.
 
 ---
 

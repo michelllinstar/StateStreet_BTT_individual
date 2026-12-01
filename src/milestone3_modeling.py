@@ -16,6 +16,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from sklearn.base import clone
 from sklearn.dummy import DummyClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.feature_selection import RFECV, mutual_info_classif
@@ -278,7 +279,9 @@ def main() -> None:
     table.to_csv(REPORTS / "m3_model_comparison.csv", index=False)
 
     best_name = table.sort_values("cv_roc_auc", ascending=False).iloc[0]["model"]
-    best_pipe = (
+    # clone first: refitting the search's own estimator in place would leave the
+    # ROC/PR curves below drawn with a model that had already seen the validation rows
+    best_pipe = clone(
         tuned[best_name].best_estimator_ if best_name in tuned
         else {"Logistic Regression (baseline)": logreg, "Majority class (baseline)": majority}[best_name]
     )
@@ -291,7 +294,6 @@ def main() -> None:
 
     # same winner, re-trained on the chronological split (generalisation check)
     time_feats = features
-    from sklearn.base import clone
     t_pipe = clone(best_pipe)
     t_pipe.fit(pd.concat([t_train, t_val])[time_feats], pd.concat([t_train, t_val])[ds.TARGET])
     t_prob = t_pipe.predict_proba(t_test[time_feats])[:, 1]
