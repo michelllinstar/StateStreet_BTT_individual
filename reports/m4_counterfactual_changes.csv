@@ -1,0 +1,64 @@
+case,feature,new_value,description
+0,n_reward_tiers,15.0,offer 15 reward tiers
+1,n_reward_tiers,15.0,offer 15 reward tiers
+2,n_reward_tiers,14.0,offer 14 reward tiers
+2,reward_max,1000.0,"cap the top reward at $1,000"
+3,reward_min,15.0,price the cheapest reward at $15
+4,n_reward_tiers,15.0,offer 15 reward tiers
+5,n_reward_tiers,15.0,offer 15 reward tiers
+6,reward_min,20.0,price the cheapest reward at $20
+6,n_reward_tiers,15.0,offer 15 reward tiers
+7,n_reward_tiers,15.0,offer 15 reward tiers
+8,n_reward_tiers,15.0,offer 15 reward tiers
+8,reward_max,2500.0,"cap the top reward at $2,500"
+9,n_reward_tiers,15.0,offer 15 reward tiers
+10,n_reward_tiers,15.0,offer 15 reward tiers
+10,reward_max,5000.0,"cap the top reward at $5,000"
+11,n_reward_tiers,15.0,offer 15 reward tiers
+11,goal,2500.0,"lower the goal to $2,501"
+12,duration_days,15.0,set the duration to 15 days
+12,reward_min,15.0,price the cheapest reward at $15
+12,n_reward_tiers,15.0,offer 15 reward tiers
+13,n_reward_tiers,15.0,offer 15 reward tiers
+14,n_reward_tiers,15.0,offer 15 reward tiers
+15,n_reward_tiers,15.0,offer 15 reward tiers
+15,duration_days,15.0,set the duration to 15 days
+16,n_reward_tiers,15.0,offer 15 reward tiers
+16,duration_days,20.0,set the duration to 20 days
+17,n_reward_tiers,15.0,offer 15 reward tiers
+18,goal,34000.39999999999,"match the successful-peer goal of $24,239"
+19,n_reward_tiers,15.0,offer 15 reward tiers
+19,reward_max,2500.0,"cap the top reward at $2,500"
+20,reward_min,50.0,price the cheapest reward at $50
+20,n_reward_tiers,15.0,offer 15 reward tiers
+21,n_reward_tiers,15.0,offer 15 reward tiers
+22,n_reward_tiers,15.0,offer 15 reward tiers
+22,reward_max,2500.0,"cap the top reward at $2,500"
+22,goal,3600.0,"lower the goal to $3,601"
+23,n_reward_tiers,15.0,offer 15 reward tiers
+24,n_reward_tiers,15.0,offer 15 reward tiers
+24,reward_min,50.0,price the cheapest reward at $50
+25,reward_min,10.0,price the cheapest reward at $10
+25,reward_max,500.0,cap the top reward at $500
+26,n_reward_tiers,15.0,offer 15 reward tiers
+26,reward_max,250.0,cap the top reward at $250
+27,n_reward_tiers,15.0,offer 15 reward tiers
+27,reward_max,1000.0,"cap the top reward at $1,000"
+28,n_reward_tiers,15.0,offer 15 reward tiers
+28,reward_max,1000.0,"cap the top reward at $1,000"
+29,reward_min,50.0,price the cheapest reward at $50
+29,goal,6700.0,"lower the goal to $6,651"
+30,n_reward_tiers,15.0,offer 15 reward tiers
+31,reward_min,15.0,price the cheapest reward at $15
+31,reward_max,1000.0,"cap the top reward at $1,000"
+32,n_reward_tiers,15.0,offer 15 reward tiers
+32,goal,4000.4000000000037,"match the successful-peer goal of $2,899"
+33,n_reward_tiers,15.0,offer 15 reward tiers
+33,reward_max,5000.0,"cap the top reward at $5,000"
+34,duration_days,15.0,set the duration to 15 days
+35,n_reward_tiers,15.0,offer 15 reward tiers
+36,n_reward_tiers,15.0,offer 15 reward tiers
+37,n_reward_tiers,15.0,offer 15 reward tiers
+38,n_reward_tiers,15.0,offer 15 reward tiers
+38,goal,20000.40000000001,"match the successful-peer goal of $7,501"
+39,n_reward_tiers,15.0,offer 15 reward tiers
