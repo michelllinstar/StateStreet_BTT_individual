@@ -106,9 +106,12 @@ Running it end to end writes:
 │   ├── milestone3_modeling.py    # baselines → tuning → comparison → SHAP
 │   ├── recommender.py            # risk tiers, peer benchmarks, what-if, counterfactuals
 │   ├── milestone4_analysis.py    # Milestone 4 run, writes reports/ + figures/milestone4
+│   ├── leakage_experiment.py     # measures what the post-launch columns are worth
 │   └── build_notebooks.py        # builds + executes the two notebooks from the artifacts
-├── app/streamlit_app.py          # interactive prototype (Milestone 4 Task 5)
-├── models/                       # final_model.joblib + cached searches (git-ignored)
+├── app/
+│   ├── streamlit_app.py                    # interactive prototype (Milestone 4 Task 5)
+│   └── streamlit_app_with_updates.py       # leakage demo: honest vs leaked model, side by side
+├── models/                       # final_model.joblib, final_model_leaky.joblib, cached searches (git-ignored)
 ├── reports/                      # metrics JSON/CSV, example recommendations, final report
 ├── requirements.txt
 ├── LICENSE
@@ -127,7 +130,10 @@ brew install libomp                                        # XGBoost/LightGBM on
 PYTHONPATH=src .venv/bin/python src/milestone3_modeling.py  # ~20 min first run, cached after
 PYTHONPATH=src .venv/bin/python src/milestone4_analysis.py  # ~1 min
 PYTHONPATH=src .venv/bin/python src/build_notebooks.py      # re-executes both notebooks
+PYTHONPATH=src .venv/bin/python src/leakage_experiment.py   # ~2 min, leakage measurement
 PYTHONPATH=src .venv/bin/streamlit run app/streamlit_app.py # prototype
+# optional: the leakage demonstration (needs src/leakage_experiment.py to have run first)
+PYTHONPATH=src .venv/bin/streamlit run app/streamlit_app_with_updates.py
 ```
 
 ---
@@ -400,7 +406,8 @@ Notebook: `notebooks/kickstarter_modeling.ipynb`. Code: `src/data_setup.py`, `sr
 | `src/milestone4_analysis.py` | Runs the recommendation engine over the at-risk test campaigns and produces the evaluation (bound violations, contradictions, change counts, predicted gains). Writes `reports/m4_*` and `figures/milestone4/`. | `main()` |
 | `src/leakage_experiment.py` | Diagnostic that measures the post-launch leak: holds the model config and splits fixed and varies only the feature set, adding `updates` / `update_frequency` back. Writes `reports/leakage_experiment.*` and `figures/leakage_auc.png`. | `main()`, `build()` — rebuilds the pipeline per feature set so the comparison is clean |
 | `src/build_notebooks.py` | Builds and executes both Milestone 3–4 notebooks from the saved artifacts, so the write-ups never drift from the numbers. | `build()` |
-| `app/streamlit_app.py` | Interactive prototype: enter a campaign → probability, risk tier, peer table, ranked recommendations, smallest change set, what-if curves, SHAP reasons. | — |
+| `app/streamlit_app.py` | **The real tool.** Enter a campaign → probability, risk tier, peer table, ranked recommendations, smallest change set, what-if curves, SHAP reasons. Launch-time features only. | — |
+| `app/streamlit_app_with_updates.py` | **Teaching version, not a tool.** Scores the same campaign through the honest model and the leaked one side by side, with a slider for the post-launch update count. Requires `models/final_model_leaky.joblib` from the leakage experiment. | — |
 | `notebooks/kickstarter_data_prep_and_eda.ipynb` | Self-contained Milestones 1–2: ingestion, cleaning, feature engineering, encoding, and the full EDA. Writes `data/processed/` and `figures/*.png`. | — |
 
 ---
@@ -480,7 +487,26 @@ choosing a goal and a duration, and that partly reflects the outcome itself (cre
 a campaign is going well). They cannot be deployed for pre-launch advice and are reported here
 purely as a measurement.
 
-Three things worth noting:
+**The leak needs no model at all.** Scoring each raw column on its own against the label:
+
+| Column | AUC alone | Available before launch? |
+|---|---|---|
+| `funded percentage` | **1.0000** | No — it *is* the label (≥100% means successful) |
+| `backers` | 0.9184 | No |
+| `pledged` | 0.9083 | No |
+| `updates` | 0.8143 | No |
+| `comments` | 0.7541 | No |
+| `goal` | 0.6494 | **Yes** |
+| `n_reward_tiers` | 0.5849 | **Yes** |
+| `duration_days` | 0.5742 | **Yes** |
+
+`updates` alone (0.814) outscores the entire 23-feature launch-time model (0.768). A legitimate
+feature never does that — the gap is the signature of a leak. The mechanism is behavioural and runs
+backwards from what a predictor needs: **33% of campaigns posted zero updates and 79.7% of those
+failed**, because creators stop posting when a campaign is visibly dying and keep posting when it is
+winning. The column records the outcome rather than anticipating it.
+
+Three further things worth noting:
 
 - **The leak is worth +0.137 ROC-AUC and +12.9 accuracy points** — 0.768 → 0.905 and 0.702 → 0.831.
   That accounts for essentially the entire gap to the original ~80% benchmark, which is the
@@ -496,10 +522,15 @@ Three things worth noting:
 The honest row reproduces the reported 0.7680 exactly, which also serves as a regression check that
 the experiment harness matches the Milestone 3 pipeline.
 
+`app/streamlit_app_with_updates.py` makes this interactive: it scores the *same* campaign through
+both models side by side. Version A is a flat line as you move the update slider — the column is not
+one of its inputs — while Version B sweeps from 1% to 92% on that slider alone.
+
 To reproduce:
 
 ```bash
-PYTHONPATH=src python src/leakage_experiment.py   # ~2 min
+PYTHONPATH=src python src/leakage_experiment.py                      # ~2 min, also writes the leaked model
+PYTHONPATH=src streamlit run app/streamlit_app_with_updates.py       # side-by-side comparison
 ```
 
 The `include_leaky=True` flag on `data_setup.prepare()` exists only for this script. Every other
