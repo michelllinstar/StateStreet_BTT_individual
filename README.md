@@ -1,6 +1,6 @@
 # Kickstarter Crowdfunding Recommendation Engine
 
-Built for a **State Street** challenge in the **Break Through Tech AI Studio (Fall 2026)** program. The project predicts whether a Kickstarter campaign will succeed or fail using information available at launch, explains which factors drive those predictions, and will prototype recommendations for campaigns at risk of failing.
+Built for a **State Street** challenge in the **Break Through Tech AI Studio (Fall 2026)** program. The project predicts whether a Kickstarter campaign will succeed or fail using information available at launch, explains which factors drive those predictions, and prototypes recommendations for campaigns at risk of failing.
 
 **Project board:** [GitHub Projects board](https://github.com/users/michelllinstar/projects/2)
 
