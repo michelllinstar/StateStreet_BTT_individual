@@ -2,7 +2,7 @@
 
 Built for a **State Street** challenge in the **Break Through Tech AI Studio (Fall 2026)** program. The project predicts whether a Kickstarter campaign will succeed or fail using information available at launch, explains which factors drive those predictions, and will prototype recommendations for campaigns at risk of failing.
 
-**Project board:** (https://github.com/users/michelllinstar/projects/2)
+**Project board:** [GitHub Projects board](https://github.com/users/michelllinstar/projects/2)
 
 ---
 
@@ -222,7 +222,7 @@ Overall success rate: **54.7%** (classes are fairly balanced).
 
 | Factor | Finding | Spearman ρ |
 |--------|---------|-----------|
-| Goal | 69.0% under $1k → 13.0% above $50k, monotonic across every band | −0.26 |
+| Goal | 69.0% under \$1k → 13.0% above \$50k, monotonic across every band | −0.26 |
 | Reward tiers (count) | 36.1% at 1–3 tiers → 68.9% at 13+ | +0.15 |
 | Duration | 67.8% under 15 days → 41.6% past 60 days | −0.13 |
 | Category | Dance 76.1%, Theater 70.5%, Music 67.8% / Fashion 32.5%, Technology 38.3% | — |
@@ -321,7 +321,9 @@ GA −11.1.
 ![State, category-adjusted](figures/eda_state_adjusted.png)
 *Annotation: observed vs. category-mix-expected success rate per state. Points far from the diagonal
 are states whose performance is **not** explained by the kinds of projects launched there — which is
-the evidence for keeping `state` as a target-encoded feature.* `state` is therefore kept (target-encoded), `region` is not used, and `city` (3,153 levels)
+the evidence for keeping `state` as a target-encoded feature.*
+
+`state` is therefore kept (target-encoded), `region` is not used, and `city` (3,153 levels)
 is dropped.
 
 **Interactions.** Within-category ρ(`goal_log`, success) runs from −0.30 (Food, Publishing) to −0.13
@@ -350,8 +352,8 @@ Goal × Category terms over plain logistic regression.
   breaking the otherwise-downward duration trend. 30 days is Kickstarter's default, so that band is
   dominated by creators who accepted it rather than chose it — a selection effect, handled with the
   `is_default_30d` flag.
-- **Skewed and censored values:** goals reach $21.47M (= 2³¹ cents, an overflow sentinel rather than
-  a real goal) and reward amounts cap at exactly $10,000 in the source scrape. Log transforms and
+- **Skewed and censored values:** goals reach \$21.47M (= 2³¹ cents, an overflow sentinel rather than
+  a real goal) and reward amounts cap at exactly \$10,000 in the source scrape. Log transforms and
   rank-based correlation limit the damage; a hard upper clip is worth testing at the modeling stage.
 - **Correlated features:** `goal_log`, `goal_per_day` and `backers_needed_at_mean_reward` share
   terms, as do the reward statistics. Tree models tolerate this; a linear baseline needs
