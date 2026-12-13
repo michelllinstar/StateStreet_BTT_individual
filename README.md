@@ -111,6 +111,7 @@ Running it end to end writes:
 ├── models/                       # final_model.joblib + cached searches (git-ignored)
 ├── reports/                      # metrics JSON/CSV, example recommendations, final report
 ├── requirements.txt
+├── LICENSE
 └── README.md
 ```
 
@@ -590,7 +591,12 @@ Known limitations, carried forward:
 
 ## License
 
-To be confirmed with the Challenge Advisor.
+The code in this repository is released under the [MIT License](LICENSE) — free to use, modify, and
+distribute with attribution.
+
+The underlying **Kickstarter Projects dataset is not covered by this license**. It is a third-party
+Kaggle dataset, is git-ignored rather than redistributed here, and must be downloaded from Kaggle
+under its own terms. Figures and reports derived from it are shared for educational purposes.
 
 ---
 
