@@ -389,6 +389,20 @@ Notebook: `notebooks/kickstarter_modeling.ipynb`. Code: `src/data_setup.py`, `sr
 
 ---
 
+## Code Highlights
+
+| File | What it does | Key functions |
+|---|---|---|
+| `src/data_setup.py` | Single source of truth for the feature policy and all split/CV logic, so modeling and recommendations cannot disagree about what a feature means. | `prepare()` — one call returns splits + a fitted preprocessor for a given config; `make_preprocessor()` — the `ColumnTransformer` that keeps scaling/encoding leak-free; `stratified_splits()` / `time_splits()` — the 70/15/15 random and chronological partitions; `group_rare_subcategories()` — counts rare levels on **train** and replays the map elsewhere; `add_interactions()` — `tiers_per_week`, `goal_x_duration`, goal-vs-category-median. |
+| `src/milestone3_modeling.py` | The modeling run: baselines → feature selection → tuned ensembles → test-set scoring → SHAP. Writes `reports/m3_*` and `figures/milestone3/`. | `main()` — the whole pipeline end to end; `evaluate()` — uniform CV + holdout scoring for every model, which is what makes the comparison table apples-to-apples; `metrics_at()` — the six metrics; `cached_fit()` — caches each `RandomizedSearchCV` to `models/`, turning a ~20-minute run into seconds on re-run. |
+| `src/recommender.py` | The recommendation engine. A `CampaignSpec` dataclass holds only the creator-settable knobs; everything derived is recomputed from it, so a what-if change propagates coherently instead of leaving an inconsistent row. | `choose_risk_threshold()` — picks the cutoff from the failure PR curve under a ≥80%-precision constraint; `peer_benchmark()` / `peer_sentences()` — nearest-neighbour matching against successful peers, rendered as plain English; `what_if_curve()` — single-knob sensitivity; `counterfactual_search()` — bounded beam search for the smallest clearing change set; `_bounded()` — the realism guardrail every candidate passes through; `shap_reasons()` — per-campaign explanation; `recommend()` / `plain_language_report()` — the public entry points. |
+| `src/milestone4_analysis.py` | Runs the recommendation engine over the at-risk test campaigns and produces the evaluation (bound violations, contradictions, change counts, predicted gains). Writes `reports/m4_*` and `figures/milestone4/`. | `main()` |
+| `src/build_notebooks.py` | Builds and executes both Milestone 3–4 notebooks from the saved artifacts, so the write-ups never drift from the numbers. | `build()` |
+| `app/streamlit_app.py` | Interactive prototype: enter a campaign → probability, risk tier, peer table, ranked recommendations, smallest change set, what-if curves, SHAP reasons. | — |
+| `notebooks/kickstarter_data_prep_and_eda.ipynb` | Self-contained Milestones 1–2: ingestion, cleaning, feature engineering, encoding, and the full EDA. Writes `data/processed/` and `figures/*.png`. | — |
+
+---
+
 ## Results & Key Findings
 
 **Validation split (cross-validated ROC-AUC drives selection):**
