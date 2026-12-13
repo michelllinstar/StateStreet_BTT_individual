@@ -246,9 +246,17 @@ the default rather than chose a length, a selection effect captured by the `is_d
 
 **Reward tiers — count, cheapest tier, and average tier price by outcome**
 ![Rewards](figures/eda_rewards.png)
+*Annotation: the **count** of reward tiers separates the outcomes clearly (36.1% success at 1–3
+tiers → 68.9% at 13+), while the **prices** of those tiers barely move the needle (|ρ| ≤ 0.03,
+visible as nearly identical distributions in the middle and right panels). This split — structure
+matters, price does not — is what justified dropping `reward_mean/median/max/spread` and keeping
+`n_reward_tiers`.*
 
 **Success rate by category**
 ![Category](figures/eda_category.png)
+*Annotation: a 44-point spread from Dance (76.1%) to Fashion (32.5%), wider than any numeric feature
+produces — but category is fixed context a creator cannot change, so it informs the model without
+ever becoming a recommendation.*
 
 **Success rate by state** (200+ campaigns)
 ![State](figures/eda_state.png)
