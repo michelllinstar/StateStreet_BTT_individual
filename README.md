@@ -61,11 +61,13 @@ python -m ipykernel install --user --name kickstarter   # register the kernel fo
 ```
 
 **4. Get the data**
-Download the Kickstarter Projects dataset from Kaggle and save it as:
+Download [the Kickstarter Projects dataset from Kaggle](https://www.kaggle.com/datasets/parienza/kickstarter) (a free Kaggle account is
+required) and save the CSV as:
 ```
 data/DSI_kickstarterscrape_dataset.csv
 ```
-The file is 12.9 MB and git-ignored, so it is not in the repository.
+The file is 12.9 MB and git-ignored, so it is not in the repository. Keep the filename exactly as
+above — the notebook and `src/data_setup.py` both look for that path.
 
 **5. Run the notebook** (Jupyter or VS Code — select the `kickstarter` kernel)
 
@@ -684,7 +686,7 @@ under its own terms. Figures and reports derived from it are shared for educatio
 ## References
 
 - [Kickstarter](https://www.kickstarter.com/)
-- Kickstarter Projects dataset (Kaggle)
+- [Kickstarter Projects dataset (Kaggle)](https://www.kaggle.com/datasets/parienza/kickstarter) — the raw `DSI_kickstarterscrape_dataset.csv` used here
 - [scikit-learn documentation](https://scikit-learn.org/stable/)
 - [pandas documentation](https://pandas.pydata.org/docs/)
 - [XGBoost documentation](https://xgboost.readthedocs.io/)
