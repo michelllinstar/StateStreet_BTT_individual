@@ -411,6 +411,12 @@ Notebook: `notebooks/kickstarter_modeling.ipynb`. Code: `src/data_setup.py`, `sr
   which is what the original ~80% benchmark had been leaning on.
 - **Feature selection.** Mutual information, L1 logistic regression, and RFECV, plus an ablation of
   the engineered extras (Goal × Category interactions, grouped rare subcategories).
+
+![Mutual information](figures/milestone3/m3_mutual_information.png)
+*Mutual information with `success` on the training split. The goal-relative features lead —
+`goal_vs_category_median`, `backers_needed_at_mean_reward`, `goal_vs_subcategory_median` — which is
+why the engineered interactions were kept. The four launch-timing features and `is_default_30d`
+register essentially zero, matching the near-flat timing result from the EDA.*
 - **Models.** Majority-class and logistic-regression baselines; Random Forest, XGBoost and LightGBM
   each tuned with `RandomizedSearchCV` on ROC-AUC. The target is near balanced (~55% success), so
   class weights were tested and SMOTE was not needed.
@@ -464,10 +470,15 @@ the result is not an artefact of the random partition.
 - **Gradient boosting beats logistic regression by only ~1.5 AUC points**, and the engineered
   interactions moved the linear model by under 0.002 — most of the signal here is close to linear.
 
-**Every model against the baseline**
-![Baseline vs model](figures/milestone3/m3_baseline_vs_model.png)
+**Every model against the baseline, and cross-validated AUC by model**
+
+| Against the baseline | CV ROC-AUC by model |
+|---|---|
+| ![Baseline vs model](figures/milestone3/m3_baseline_vs_model.png) | ![CV AUC](figures/milestone3/m3_cv_auc_by_model.png) |
+
 *All four models clear the 0.547-accuracy / 0.500-AUC majority-class floor, and the gap between the
-best and worst of them is far smaller than the gap to the baseline.*
+best and worst of them (0.762 → 0.777 CV AUC) is far smaller than the gap to the baseline. The
+right-hand panel is what model selection actually used.*
 
 **ROC and precision–recall curves**
 
@@ -481,11 +492,32 @@ best and worst of them is far smaller than the gap to the baseline.*
 positives — the right trade-off here, since the risk flag in Milestone 4 is derived from a separate,
 precision-constrained cutoff rather than from this 0.5 threshold.*
 
+**Gain importance vs. SHAP — why the method matters**
+
+| XGBoost gain importance | Mean absolute SHAP |
+|---|---|
+| ![Gain importance](figures/milestone3/m3_feature_importance.png) | ![SHAP bar](figures/milestone3/m3_shap_bar.png) |
+
+*These two disagree, and the disagreement is the point. Gain importance puts one-hot category and
+state columns on top (`category_Music` first), because split-gain rewards high-cardinality
+categoricals that carve out small pure groups. SHAP, which attributes the actual effect on each
+prediction, puts `tiers_per_week` and the goal-derived features first. The SHAP ordering is the one
+the recommendation layer uses and the one that matches the Milestone 2 EDA — which is exactly the
+reason the method table lists gain importance as insufficient on its own.*
+
 **SHAP global summary — what the model actually uses**
 ![SHAP summary](figures/milestone3/m3_shap_summary.png)
 *Reward-tier density (`tiers_per_week`) and the goal-derived features lead, and their directions
 match the Milestone 2 EDA: high goals push the prediction down, more reward tiers push it up. All
 four automated direction checks pass.*
+
+**One campaign, explained**
+![SHAP waterfall](figures/milestone3/m3_shap_waterfall_example.png)
+*A single prediction decomposed: this campaign starts at the base rate E[f(X)] = 0.188 and lands at
+f(x) = 0.631. A dense reward ladder (`tiers_per_week` = 1.92) contributes +0.39 and being in DC adds
++0.26, while its duration and goal-per-day pull it back down. This per-prediction view is what the
+prototype shows a creator under "why the model sees risk here" — a global ranking cannot answer that
+question for one campaign.*
 
 **Partial dependence**
 ![Partial dependence](figures/milestone3/m3_partial_dependence.png)
@@ -579,6 +611,12 @@ Notebook: `notebooks/kickstarter_recommendations.ipynb`. Code: `src/recommender.
   subcategory (falling back to category) produces lines like “Successful Board & Card Games
   campaigns similar to yours average a \$8,486 goal over 47 days with 9 reward tiers; yours is
   \$25,000 over 60 days with 4 tiers.”
+![Peer benchmark](figures/milestone4/m4_peer_benchmark_example.png)
+*A flagged Webseries campaign against the median of its matched successful peers: the same 30-day
+duration, but a goal 50% higher (\$7,500 vs \$5,000) and two fewer reward tiers (6 vs 8). The
+comparison is what makes a recommendation concrete — it names a target the creator can aim at
+instead of telling them the goal is "too high".*
+
 - **What-if and counterfactuals.** One-feature sensitivity curves, plus a beam search over a
   bounded discrete grid that finds the smallest realistic change set clearing the risk zone — the
   job DiCE does, implemented directly so the bounds are enforced inside the search.
