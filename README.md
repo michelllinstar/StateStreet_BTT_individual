@@ -488,6 +488,21 @@ Notebook: `notebooks/kickstarter_recommendations.ipynb`. Code: `src/recommender.
   Following a recommendation raises the prediction; it does not guarantee funding. Full discussion
   in `reports/final_report.md`.
 
+**Choosing the risk cutoff from the failure PR curve**
+![Threshold](figures/milestone4/m4_threshold_pr_curve.png)
+*P(success) < 0.43 is the most generous cutoff whose flags are still ≥80% real failures.*
+
+**Which levers the engine reaches for, and the effect of the change sets**
+
+| Top levers | Before → after |
+|---|---|
+| ![Top levers](figures/milestone4/m4_top_levers.png) | ![Before and after](figures/milestone4/m4_before_after.png) |
+
+*Reward-tier count was the top lever for 31 of 40 campaigns; all 40 cleared the cutoff.*
+
+**What-if sensitivity curves for one flagged campaign**
+![What-if](figures/milestone4/m4_what_if_curves.png)
+
 ---
 
 ## Next Steps
