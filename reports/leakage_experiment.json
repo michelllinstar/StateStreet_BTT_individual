@@ -1,0 +1,8 @@
+{
+  "honest_test_roc_auc": 0.768,
+  "leaked_test_roc_auc": 0.9053,
+  "roc_auc_inflation": 0.1373,
+  "honest_test_accuracy": 0.7016,
+  "leaked_test_accuracy": 0.8307,
+  "accuracy_inflation": 0.1291
+}
