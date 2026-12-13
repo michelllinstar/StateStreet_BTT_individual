@@ -72,8 +72,8 @@ The file is 12.9 MB and git-ignored, so it is not in the repository.
 | Notebook | Tasks | What it does |
 |----------|-------|--------------|
 | `notebooks/kickstarter_data_prep_and_eda.ipynb` | 1–5 | Ingestion & US filtering, cleaning & missing values, feature engineering, encoding & scaling, and the full six-task EDA (goal/duration, category/subcategory, location, rewards & updates, interactions & significance tests, feature-selection write-up). Self-contained — runs top to bottom with no other project files. |
-| `notebooks/milestone3_modeling.ipynb` | Modeling | *Coming next* |
-| `notebooks/milestone4_recommendations.ipynb` | Recommendation prototype | *Planned* |
+| `notebooks/kickstarter_modeling.ipynb` | Milestone 3 | Splits and leakage controls, feature selection (mutual information, L1, RFECV), baselines vs. tuned Random Forest / XGBoost / LightGBM, and interpretability (SHAP, partial dependence). Loads the artifacts written by `src/milestone3_modeling.py`. |
+| `notebooks/kickstarter_recommendations.ipynb` | Milestone 4 | Risk-threshold selection, peer benchmarking, what-if curves, counterfactual change sets, and the evaluation of the recommendations. Loads the artifacts written by `src/milestone4_analysis.py`. |
 
 Running it end to end writes:
 
