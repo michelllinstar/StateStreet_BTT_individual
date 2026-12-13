@@ -431,6 +431,32 @@ the result is not an artefact of the random partition.
 - **Gradient boosting beats logistic regression by only ~1.5 AUC points**, and the engineered
   interactions moved the linear model by under 0.002 — most of the signal here is close to linear.
 
+**Every model against the baseline**
+![Baseline vs model](figures/milestone3/m3_baseline_vs_model.png)
+*All four models clear the 0.547-accuracy / 0.500-AUC majority-class floor, and the gap between the
+best and worst of them is far smaller than the gap to the baseline.*
+
+**ROC and precision–recall curves**
+
+| ROC | Precision–Recall |
+|---|---|
+| ![ROC](figures/milestone3/m3_roc_curves.png) | ![PR](figures/milestone3/m3_pr_curves.png) |
+
+**Test-set confusion matrix**
+![Confusion matrix](figures/milestone3/m3_confusion_matrix_test.png)
+*The model is tuned toward recall (0.799): it catches most successes at the cost of some false
+positives — the right trade-off here, since the risk flag in Milestone 4 is derived from a separate,
+precision-constrained cutoff rather than from this 0.5 threshold.*
+
+**SHAP global summary — what the model actually uses**
+![SHAP summary](figures/milestone3/m3_shap_summary.png)
+*Reward-tier density (`tiers_per_week`) and the goal-derived features lead, and their directions
+match the Milestone 2 EDA: high goals push the prediction down, more reward tiers push it up. All
+four automated direction checks pass.*
+
+**Partial dependence**
+![Partial dependence](figures/milestone3/m3_partial_dependence.png)
+
 ---
 
 ## Risk Flags & Recommendations *(Milestone 4 — complete)*
