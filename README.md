@@ -6,22 +6,29 @@ Built for a **State Street** challenge in the **Break Through Tech AI Studio (Fa
 
 ---
 
-## Author
+## Team Members
 
-| Name | GitHub Handle | Contribution |
-|------|---------------|--------------|
-| Michelle Lin | [@michelllinstar](https://github.com/michelllinstar) | Individual project: all milestones (data preparation, EDA, modeling, recommendation prototype) |
+| Name | GitHub Handle | Contributions |
+|------|---------------|---------------|
+| Michelle Lin | [@michelllinstar](https://github.com/michelllinstar) | **All milestones.** Data ingestion and U.S. filtering; cleaning, missing-value handling, and leakage audit; feature engineering (launch-date recovery, reward-tier statistics, pacing ratios); encoding and scaling pipeline; the full six-task EDA with significance testing and feature selection; modeling (baselines, feature selection, tuned Random Forest / XGBoost / LightGBM, chronological validation); interpretability (SHAP, partial dependence, EDA-agreement checks); the recommendation engine (risk thresholds, peer benchmarking, what-if, counterfactual search) and its evaluation; the Streamlit prototype; and all documentation. |
 
-> This project started as a team project and became an individual project.
+| Role | Name |
+|---|---|
+| Challenge Advisor (State Street) | Parth Rana |
+| AI Studio Coach | Darshan Ugale |
+
+> This project began as a team project and continued as an individual project, so all technical work
+> in this repository is my own.
 
 ---
 
 ## Project Highlights
 
-- Built a reproducible pipeline that turns **45,957 raw campaigns** into **38,492 U.S. campaigns** with a final success/fail outcome.
-- Cleaned inconsistent category labels (e.g. `Film &amp; Video` vs. `Film & Video`) and quarantined **data-leakage** columns (pledged, funded percentage, backers, comments, updates).
-- Recovered the **launch date** (deadline − duration) and engineered reward-tier statistics, pacing ratios, and launch-timing features, giving a **32-column model-ready matrix**.
-- EDA found **goal size** is the dominant launch-time predictor (ρ = −0.26), followed by reward-tier *count* and duration. Category spans a 44-point success range; state spans only 28.
+- Built a reproducible end-to-end pipeline that turns **45,957 raw campaigns** into **38,492 U.S. campaigns** with a final success/fail outcome and a **32-column, launch-time-only model matrix** — recovering the missing launch date (deadline − duration) and engineering reward-tier, pacing, and launch-timing features.
+- **Found and removed data leakage** that had inflated the original team benchmark to ~80% accuracy: `pledged`, `funded percentage`, `backers`, `comments`, `updates`, and `update_frequency` are all post-launch. Reporting the honest, lower number is the project's central methodological result.
+- **EDA identified goal size as the dominant launch-time driver** (69.0% success under \$1k → 13.0% above \$50k, ρ = −0.26), with reward-tier *count* second and duration third; reward *prices* and launch timing are near-flat.
+- **Tuned XGBoost reached ROC-AUC 0.768 / accuracy 0.702 on the held-out test set** (ROC-AUC 0.789 on a forward-looking chronological split) against a 0.547-accuracy / 0.500-AUC majority-class baseline — and SHAP confirms the model learned the same drivers the EDA found.
+- **Turned predictions into advice:** a risk-tier flag calibrated to ≥80% precision on failures (P(success) < 0.43), peer benchmarking against similar successful campaigns, and a bounded counterfactual search that lifted **40/40 sampled at-risk campaigns** out of the risk zone with a **median of 2 changes**, delivered through a Streamlit prototype.
 
 ---
 
