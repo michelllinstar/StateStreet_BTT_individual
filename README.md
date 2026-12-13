@@ -309,7 +309,12 @@ result is the one trusted.
 **Location.** Observed and category-mix-expected state rates correlate at 0.65, and controlling for
 each state's category composition shrinks the spread only from 28.3 to 25.6 points — geography is not
 just a category artifact. Residual leaders: NY +9.3, MA +7.6, OR +7.1; trailers: FL −16.3, NV −13.6,
-GA −11.1. `state` is therefore kept (target-encoded), `region` is not used, and `city` (3,153 levels)
+GA −11.1.
+
+![State, category-adjusted](figures/eda_state_adjusted.png)
+*Annotation: observed vs. category-mix-expected success rate per state. Points far from the diagonal
+are states whose performance is **not** explained by the kinds of projects launched there — which is
+the evidence for keeping `state` as a target-encoded feature.* `state` is therefore kept (target-encoded), `region` is not used, and `city` (3,153 levels)
 is dropped.
 
 **Interactions.** Within-category ρ(`goal_log`, success) runs from −0.30 (Food, Publishing) to −0.13
