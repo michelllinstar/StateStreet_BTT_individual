@@ -54,6 +54,9 @@ python3.13 -m venv .venv && source .venv/bin/activate
 py -3.13 -m venv .venv; .venv\Scripts\Activate.ps1
 ```
 
+All commands below assume this environment is active. On macOS also run `brew install libomp`,
+which XGBoost and LightGBM need.
+
 **3. Install dependencies**
 ```bash
 pip install -r requirements.txt
@@ -69,7 +72,34 @@ data/DSI_kickstarterscrape_dataset.csv
 The file is 12.9 MB and git-ignored, so it is not in the repository. Keep the filename exactly as
 above — the notebook and `src/data_setup.py` both look for that path.
 
-**5. Run the notebook** (Jupyter or VS Code — select the `kickstarter` kernel)
+**5. Run the EDA notebook** (Jupyter or VS Code — select the `kickstarter` kernel)
+
+`notebooks/kickstarter_data_prep_and_eda.ipynb` is self-contained and must run first: it writes
+`data/processed/`, which everything downstream reads.
+
+**6. Build the Milestone 3–4 artifacts**
+
+The modeling and recommendation notebooks *load* saved artifacts rather than recomputing them, so
+these scripts have to run before those notebooks will execute:
+
+```bash
+PYTHONPATH=src python src/milestone3_modeling.py    # ~20 min first run, cached in models/ after
+PYTHONPATH=src python src/milestone4_analysis.py    # ~1 min
+PYTHONPATH=src python src/leakage_experiment.py     # ~2 min, optional (leakage measurement)
+```
+
+**7. Run the Milestone 3–4 notebooks** — `kickstarter_modeling.ipynb`, then
+`kickstarter_recommendations.ipynb`. To rebuild and re-execute both from the artifacts in one step:
+`PYTHONPATH=src python src/build_notebooks.py`.
+
+**8. Launch the prototype**
+
+```bash
+PYTHONPATH=src streamlit run app/streamlit_app.py                  # the advisor
+PYTHONPATH=src streamlit run app/streamlit_app_with_updates.py     # optional leakage demo
+```
+
+### The notebooks
 
 | Notebook | Tasks | What it does |
 |----------|-------|--------------|
@@ -77,7 +107,7 @@ above — the notebook and `src/data_setup.py` both look for that path.
 | `notebooks/kickstarter_modeling.ipynb` | Milestone 3 | Splits and leakage controls, feature selection (mutual information, L1, RFECV), baselines vs. tuned Random Forest / XGBoost / LightGBM, and interpretability (SHAP, partial dependence). Loads the artifacts written by `src/milestone3_modeling.py`. |
 | `notebooks/kickstarter_recommendations.ipynb` | Milestone 4 | Risk-threshold selection, peer benchmarking, what-if curves, counterfactual change sets, and the evaluation of the recommendations. Loads the artifacts written by `src/milestone4_analysis.py`. |
 
-Running it end to end writes:
+Running the EDA notebook end to end writes:
 
 | Output | Contents |
 |---|---|
@@ -122,21 +152,10 @@ Running it end to end writes:
 
 Milestones 1–2 live entirely in their notebook. Milestones 3–4 keep the heavy computation in `src/`
 so it is reproducible and testable; the two notebooks load the saved artifacts and carry the
-write-ups, which also keeps them fast to re-run.
+write-ups, which also keeps them fast to re-run — and is why the scripts in step 6 run before the
+notebooks in step 7.
 
-### Reproducing the Milestone 3–4 pipeline
-
-```bash
-python3.11 -m venv .venv && .venv/bin/pip install -r requirements.txt
-brew install libomp                                        # XGBoost/LightGBM on macOS
-PYTHONPATH=src .venv/bin/python src/milestone3_modeling.py  # ~20 min first run, cached after
-PYTHONPATH=src .venv/bin/python src/milestone4_analysis.py  # ~1 min
-PYTHONPATH=src .venv/bin/python src/build_notebooks.py      # re-executes both notebooks
-PYTHONPATH=src .venv/bin/python src/leakage_experiment.py   # ~2 min, leakage measurement
-PYTHONPATH=src .venv/bin/streamlit run app/streamlit_app.py # prototype
-# optional: the leakage demonstration (needs src/leakage_experiment.py to have run first)
-PYTHONPATH=src .venv/bin/streamlit run app/streamlit_app_with_updates.py
-```
+Milestones 1–2 are reproduced by step 5 above; Milestones 3–4 by steps 6–8.
 
 ---
 
