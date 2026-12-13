@@ -398,6 +398,7 @@ Notebook: `notebooks/kickstarter_modeling.ipynb`. Code: `src/data_setup.py`, `sr
 | `src/milestone3_modeling.py` | The modeling run: baselines → feature selection → tuned ensembles → test-set scoring → SHAP. Writes `reports/m3_*` and `figures/milestone3/`. | `main()` — the whole pipeline end to end; `evaluate()` — uniform CV + holdout scoring for every model, which is what makes the comparison table apples-to-apples; `metrics_at()` — the six metrics; `cached_fit()` — caches each `RandomizedSearchCV` to `models/`, turning a ~20-minute run into seconds on re-run. |
 | `src/recommender.py` | The recommendation engine. A `CampaignSpec` dataclass holds only the creator-settable knobs; everything derived is recomputed from it, so a what-if change propagates coherently instead of leaving an inconsistent row. | `choose_risk_threshold()` — picks the cutoff from the failure PR curve under a ≥80%-precision constraint; `peer_benchmark()` / `peer_sentences()` — nearest-neighbour matching against successful peers, rendered as plain English; `what_if_curve()` — single-knob sensitivity; `counterfactual_search()` — bounded beam search for the smallest clearing change set; `_bounded()` — the realism guardrail every candidate passes through; `shap_reasons()` — per-campaign explanation; `recommend()` / `plain_language_report()` — the public entry points. |
 | `src/milestone4_analysis.py` | Runs the recommendation engine over the at-risk test campaigns and produces the evaluation (bound violations, contradictions, change counts, predicted gains). Writes `reports/m4_*` and `figures/milestone4/`. | `main()` |
+| `src/leakage_experiment.py` | Diagnostic that measures the post-launch leak: holds the model config and splits fixed and varies only the feature set, adding `updates` / `update_frequency` back. Writes `reports/leakage_experiment.*` and `figures/leakage_auc.png`. | `main()`, `build()` — rebuilds the pipeline per feature set so the comparison is clean |
 | `src/build_notebooks.py` | Builds and executes both Milestone 3–4 notebooks from the saved artifacts, so the write-ups never drift from the numbers. | `build()` |
 | `app/streamlit_app.py` | Interactive prototype: enter a campaign → probability, risk tier, peer table, ranked recommendations, smallest change set, what-if curves, SHAP reasons. | — |
 | `notebooks/kickstarter_data_prep_and_eda.ipynb` | Self-contained Milestones 1–2: ingestion, cleaning, feature engineering, encoding, and the full EDA. Writes `data/processed/` and `figures/*.png`. | — |
@@ -457,6 +458,52 @@ four automated direction checks pass.*
 
 **Partial dependence**
 ![Partial dependence](figures/milestone3/m3_partial_dependence.png)
+
+### Measuring the leak
+
+The claim that the original ~80% benchmark was leakage rather than signal is testable, so it is
+tested. `src/leakage_experiment.py` holds the selected XGBoost configuration and the splits fixed
+and varies *only* the feature set, adding the post-launch columns back one at a time:
+
+| Feature set | Features | CV ROC-AUC | Val ROC-AUC | **Test ROC-AUC** | Test accuracy | Test F1 |
+|---|---|---|---|---|---|---|
+| **Launch-time only (reported)** | 23 | 0.7769 | 0.7716 | **0.7680** | 0.7016 | 0.7454 |
+| + `updates` | 24 | 0.9045 | 0.8995 | 0.9053 | 0.8277 | 0.8452 |
+| + `update_frequency` | 24 | 0.9041 | 0.8985 | 0.9055 | 0.8290 | 0.8458 |
+| + both (what the original benchmark had) | 25 | 0.9039 | 0.8990 | 0.9053 | 0.8307 | 0.8477 |
+
+![Leakage](figures/leakage_auc.png)
+
+**Only the first row is a model.** The other three score a campaign using how many updates its
+creator posted *during* the campaign — information that does not exist at the moment a creator is
+choosing a goal and a duration, and that partly reflects the outcome itself (creators post more when
+a campaign is going well). They cannot be deployed for pre-launch advice and are reported here
+purely as a measurement.
+
+Three things worth noting:
+
+- **The leak is worth +0.137 ROC-AUC and +12.9 accuracy points** — 0.768 → 0.905 and 0.702 → 0.831.
+  That accounts for essentially the entire gap to the original ~80% benchmark, which is the
+  quantitative version of this project's central claim.
+- **A single column does all of it.** `updates` alone reaches 0.9053; adding `update_frequency` on
+  top moves test AUC by 0.0000 (they are near-duplicates, ρ = 0.57 with the label each). There is no
+  partial-credit version of this leak to keep.
+- **Cross-validation does not catch it.** CV ROC-AUC rises to 0.904 right alongside the test score,
+  because the column is leaky in every fold. No amount of careful splitting detects a feature that
+  should not have been collected in the first place — only reasoning about *when* each value becomes
+  known does.
+
+The honest row reproduces the reported 0.7680 exactly, which also serves as a regression check that
+the experiment harness matches the Milestone 3 pipeline.
+
+To reproduce:
+
+```bash
+PYTHONPATH=src python src/leakage_experiment.py   # ~2 min
+```
+
+The `include_leaky=True` flag on `data_setup.prepare()` exists only for this script. Every other
+result in this repository uses the default, which drops both columns.
 
 ---
 
