@@ -1,0 +1,185 @@
+Campaign: Film & Video / Webseries in TX
+  $7,501 goal, 30 days, 6 reward tiers ($10-$5,000)
+Predicted success: 22.1%  ->  High risk (at-risk below 43%)
+
+How you compare with successful peers:
+  - Successful Webseries campaigns most similar to yours average a $5,001 goal over 30 days with 8 reward tiers; yours is $7,501 over 30 days with 6 tiers.
+  - Successful peers offer about 8 reward tiers; you offer 6.
+
+Ranked recommendations (biggest gain first):
+  1. Offer 15 reward tiers - predicted success rises from 22% to 61% (+39.3 percentage points).
+  2. Set the duration to 20 days - predicted success rises from 22% to 36% (+13.8 percentage points).
+  3. Cap the top reward at $1,000 - predicted success rises from 22% to 33% (+10.4 percentage points).
+  4. Lower the goal to $3,751 - predicted success rises from 22% to 32% (+10.4 percentage points).
+  5. Launch in month 1 - predicted success rises from 22% to 28% (+5.5 percentage points).
+
+Smallest combination found (1 change(s)), 22% -> 61%:
+  - Offer 15 reward tiers
+
+Note: the model learns correlation, not causation. Following a recommendation
+raises the predicted probability; it does not guarantee a funded campaign.
+
+==============================================================================
+
+Campaign: Art / Art in CA
+  $8,001 goal, 30 days, 6 reward tiers ($25-$500)
+Predicted success: 34.7%  ->  High risk (at-risk below 43%)
+
+How you compare with successful peers:
+  - Successful Art campaigns most similar to yours average a $4,001 goal over 32 days with 6 reward tiers; yours is $8,001 over 30 days with 6 tiers.
+  - Your goal is 2.0x the successful-peer median.
+
+Ranked recommendations (biggest gain first):
+  1. Offer 15 reward tiers - predicted success rises from 35% to 81% (+45.9 percentage points).
+  2. Match the successful-peer goal of $4,001 - predicted success rises from 35% to 58% (+23.2 percentage points).
+  3. Set the duration to 15 days - predicted success rises from 35% to 52% (+17.0 percentage points).
+  4. Cap the top reward at $1,000 - predicted success rises from 35% to 41% (+5.9 percentage points).
+  5. Launch on weekday 0 (0=mon) - predicted success rises from 35% to 38% (+3.6 percentage points).
+
+Smallest combination found (1 change(s)), 35% -> 81%:
+  - Offer 15 reward tiers
+
+Note: the model learns correlation, not causation. Following a recommendation
+raises the predicted probability; it does not guarantee a funded campaign.
+
+==============================================================================
+
+Campaign: Music / Indie Rock in TN
+  $6,501 goal, 90 days, 1 reward tiers ($10-$10)
+Predicted success: 7.6%  ->  High risk (at-risk below 43%)
+
+How you compare with successful peers:
+  - Successful Indie Rock campaigns most similar to yours average a $2,951 goal over 73 days with 6 reward tiers; yours is $6,501 over 90 days with 1 tiers.
+  - Your goal is 2.2x the successful-peer median.
+  - Your campaign runs 17 days longer than comparable successful campaigns.
+  - Successful peers offer about 6 reward tiers; you offer 1.
+
+Ranked recommendations (biggest gain first):
+  1. Offer 15 reward tiers - predicted success rises from 8% to 36% (+28.1 percentage points).
+  2. Lower the goal to $3,251 - predicted success rises from 8% to 20% (+12.1 percentage points).
+  3. Set the duration to 20 days - predicted success rises from 8% to 12% (+4.1 percentage points).
+
+Smallest combination found (2 change(s)), 8% -> 76%:
+  - Offer 14 reward tiers
+  - Cap the top reward at $1,000
+
+Note: the model learns correlation, not causation. Following a recommendation
+raises the predicted probability; it does not guarantee a funded campaign.
+
+==============================================================================
+
+Campaign: Photography / Photography in NJ
+  $10,001 goal, 31 days, 10 reward tiers ($1-$4,000)
+Predicted success: 27.3%  ->  High risk (at-risk below 43%)
+
+How you compare with successful peers:
+  - Successful Photography campaigns most similar to yours average a $5,001 goal over 31 days with 10 reward tiers; yours is $10,001 over 31 days with 10 tiers.
+  - Your goal is 2.0x the successful-peer median.
+
+Ranked recommendations (biggest gain first):
+  1. Price the cheapest reward at $15 - predicted success rises from 27% to 63% (+35.6 percentage points).
+  2. Offer 15 reward tiers - predicted success rises from 27% to 42% (+15.1 percentage points).
+  3. Lower the goal to $5,001 - predicted success rises from 27% to 41% (+13.6 percentage points).
+  4. Cap the top reward at $2,500 - predicted success rises from 27% to 31% (+3.2 percentage points).
+  5. Set the duration to 20 days - predicted success rises from 27% to 30% (+2.3 percentage points).
+
+Smallest combination found (1 change(s)), 27% -> 63%:
+  - Price the cheapest reward at $15
+
+Note: the model learns correlation, not causation. Following a recommendation
+raises the predicted probability; it does not guarantee a funded campaign.
+
+==============================================================================
+
+Campaign: Film & Video / Documentary in CA
+  $30,001 goal, 31 days, 7 reward tiers ($25-$5,000)
+Predicted success: 31.1%  ->  High risk (at-risk below 43%)
+
+How you compare with successful peers:
+  - Successful Documentary campaigns most similar to yours average a $18,975 goal over 30 days with 9 reward tiers; yours is $30,001 over 31 days with 7 tiers.
+  - Your goal is 1.6x the successful-peer median.
+  - Successful peers offer about 9 reward tiers; you offer 7.
+
+Ranked recommendations (biggest gain first):
+  1. Offer 15 reward tiers - predicted success rises from 31% to 75% (+44.4 percentage points).
+  2. Lower the goal to $15,000 - predicted success rises from 31% to 49% (+18.3 percentage points).
+  3. Set the duration to 15 days - predicted success rises from 31% to 42% (+10.7 percentage points).
+  4. Cap the top reward at $500 - predicted success rises from 31% to 36% (+5.2 percentage points).
+  5. Price the cheapest reward at $50 - predicted success rises from 31% to 35% (+4.2 percentage points).
+
+Smallest combination found (1 change(s)), 31% -> 75%:
+  - Offer 15 reward tiers
+
+Note: the model learns correlation, not causation. Following a recommendation
+raises the predicted probability; it does not guarantee a funded campaign.
+
+==============================================================================
+
+Campaign: Film & Video / Narrative Film in WI
+  $23,001 goal, 30 days, 6 reward tiers ($5-$500)
+Predicted success: 12.0%  ->  High risk (at-risk below 43%)
+
+How you compare with successful peers:
+  - Successful Narrative Film campaigns most similar to yours average a $8,001 goal over 30 days with 8 reward tiers; yours is $23,001 over 30 days with 6 tiers.
+  - Your goal is 2.9x the successful-peer median.
+  - Successful peers offer about 8 reward tiers; you offer 6.
+
+Ranked recommendations (biggest gain first):
+  1. Offer 15 reward tiers - predicted success rises from 12% to 64% (+52.2 percentage points).
+  2. Set the duration to 15 days - predicted success rises from 12% to 31% (+18.5 percentage points).
+  3. Match the successful-peer goal of $8,001 - predicted success rises from 12% to 27% (+14.6 percentage points).
+  4. Price the cheapest reward at $50 - predicted success rises from 12% to 18% (+5.9 percentage points).
+  5. Cap the top reward at $1,000 - predicted success rises from 12% to 13% (+1.4 percentage points).
+
+Smallest combination found (1 change(s)), 12% -> 64%:
+  - Offer 15 reward tiers
+
+Note: the model learns correlation, not causation. Following a recommendation
+raises the predicted probability; it does not guarantee a funded campaign.
+
+==============================================================================
+
+Campaign: Publishing / Children's Book in OR
+  $7,001 goal, 30 days, 9 reward tiers ($1-$500)
+Predicted success: 17.0%  ->  High risk (at-risk below 43%)
+
+How you compare with successful peers:
+  - Successful Children's Book campaigns most similar to yours average a $3,925 goal over 30 days with 9 reward tiers; yours is $7,001 over 30 days with 9 tiers.
+  - Your goal is 1.8x the successful-peer median.
+
+Ranked recommendations (biggest gain first):
+  1. Price the cheapest reward at $25 - predicted success rises from 17% to 54% (+37.3 percentage points).
+  2. Lower the goal to $3,500 - predicted success rises from 17% to 51% (+33.7 percentage points).
+  3. Offer 15 reward tiers - predicted success rises from 17% to 44% (+27.2 percentage points).
+  4. Cap the top reward at $1,000 - predicted success rises from 17% to 30% (+12.8 percentage points).
+  5. Set the duration to 20 days - predicted success rises from 17% to 26% (+9.0 percentage points).
+
+Smallest combination found (2 change(s)), 17% -> 74%:
+  - Price the cheapest reward at $20
+  - Offer 15 reward tiers
+
+Note: the model learns correlation, not causation. Following a recommendation
+raises the predicted probability; it does not guarantee a funded campaign.
+
+==============================================================================
+
+Campaign: Music / Music in IL
+  $2,501 goal, 30 days, 1 reward tiers ($15-$15)
+Predicted success: 24.3%  ->  High risk (at-risk below 43%)
+
+How you compare with successful peers:
+  - Successful Music campaigns most similar to yours average a $2,001 goal over 30 days with 4 reward tiers; yours is $2,501 over 30 days with 1 tiers.
+  - Successful peers offer about 4 reward tiers; you offer 1.
+
+Ranked recommendations (biggest gain first):
+  1. Offer 15 reward tiers - predicted success rises from 24% to 74% (+49.4 percentage points).
+  2. Set the duration to 20 days - predicted success rises from 24% to 43% (+18.5 percentage points).
+  3. Lower the goal to $1,251 - predicted success rises from 24% to 41% (+17.0 percentage points).
+  4. Launch in month 3 - predicted success rises from 24% to 26% (+1.5 percentage points).
+  5. Launch on weekday 2 (0=mon) - predicted success rises from 24% to 25% (+0.7 percentage points).
+
+Smallest combination found (1 change(s)), 24% -> 74%:
+  - Offer 15 reward tiers
+
+Note: the model learns correlation, not causation. Following a recommendation
+raises the predicted probability; it does not guarantee a funded campaign.
