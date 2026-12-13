@@ -14,7 +14,7 @@ Trains the selected Milestone 3 XGBoost configuration four ways:
   4. + both            - the feature set the original benchmark effectively had
 
 Run:  PYTHONPATH=src python src/leakage_experiment.py
-Writes reports/leakage_experiment.csv, figures/leakage_auc.png, and
+Writes reports/leakage_experiment.csv, figures/milestone3/m3_leakage_auc.png, and
 models/final_model_leaky.joblib (the "+ both" model, used by the comparison app).
 """
 from __future__ import annotations
@@ -148,12 +148,12 @@ def main() -> None:
     ax2.set(xlim=(0.5, 1.0), xlabel="Test ROC-AUC",
             title="Only the top bar is a pre-launch model")
     fig.tight_layout()
-    FIGURES.mkdir(exist_ok=True)
-    fig.savefig(FIGURES / "leakage_auc.png", dpi=150)
+    (FIGURES / "milestone3").mkdir(parents=True, exist_ok=True)
+    fig.savefig(FIGURES / "milestone3" / "m3_leakage_auc.png", dpi=150)
 
     print(f"\nROC-AUC inflation from leakage: +{summary['roc_auc_inflation']:.4f}")
     print(f"Accuracy inflation from leakage: +{summary['accuracy_inflation']:.4f}")
-    print("Wrote reports/leakage_experiment.{csv,json}, figures/leakage_auc.png,")
+    print("Wrote reports/leakage_experiment.{csv,json}, figures/milestone3/m3_leakage_auc.png,")
     print("      and models/final_model_leaky.joblib")
 
 
