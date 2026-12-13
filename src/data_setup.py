@@ -23,6 +23,10 @@ RANDOM_STATE = 42
 # Post-launch outcome information: knowing how many updates a creator posted (or
 # how often) is only available *after* the campaign ran, so it leaks.
 LEAKY = ["updates", "update_frequency"]
+# `updates` and `update_frequency` are never part of the honest feature set. They are
+# exposed only so that src/leakage_experiment.py can measure how much they inflate the
+# score; see that script and the README's leakage section for the numbers.
+LEAKY_NUMERIC = ["updates", "update_frequency"]
 # Raw text / duplicate columns replaced by engineered versions in Milestone 1.
 DROPPED = ["funded date", "deadline", "reward levels", "levels", "duration", "city"]
 
@@ -147,10 +151,19 @@ def cv() -> StratifiedKFold:
     return StratifiedKFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE)
 
 
-def prepare(split_kind: str = "stratified", interactions: bool = True, group_rare: bool = True):
-    """Return (train, val, test, feature lists) with all fitting done on train only."""
+def prepare(split_kind: str = "stratified", interactions: bool = True, group_rare: bool = True,
+            include_leaky: bool = False):
+    """Return (train, val, test, feature lists) with all fitting done on train only.
+
+    `include_leaky=True` keeps the post-launch columns `updates` and
+    `update_frequency` in the feature set. This is NOT a modeling option: those
+    values do not exist before a campaign launches, so any score produced with them
+    is not a pre-launch prediction. It exists purely so the size of the leak can be
+    measured (src/leakage_experiment.py). Every reported result uses the default.
+    """
     df = load_clean()
-    df = df.drop(columns=[c for c in LEAKY + DROPPED if c in df.columns])
+    drop = list(DROPPED) if include_leaky else LEAKY + DROPPED
+    df = df.drop(columns=[c for c in drop if c in df.columns])
     splitter = stratified_splits if split_kind == "stratified" else time_splits
     train, val, test = splitter(df)
 
@@ -160,6 +173,8 @@ def prepare(split_kind: str = "stratified", interactions: bool = True, group_rar
         test, _ = group_rare_subcategories(test, counts)
 
     numeric = list(NUMERIC_FEATURES)
+    if include_leaky:
+        numeric = numeric + [c for c in LEAKY_NUMERIC if c in train.columns]
     if interactions:
         # medians are computed per split frame; they only use that frame's own rows,
         # so validation/test rows never see training targets (and vice versa).
