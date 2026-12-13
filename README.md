@@ -153,6 +153,31 @@ is a meaningful headline metric, reported alongside precision, recall, F1 and RO
 identified, so it is treated as a loose reference rather than a goal to match — a clean
 launch-time-only model should be expected to score lower, and that is the correct outcome.
 
+### Relevance to the business
+
+State Street's challenge framing is about **evaluating early-stage ventures from limited,
+pre-decision information** — the same shape of problem as underwriting, credit screening, or
+assessing a fund's prospects before capital is committed. Kickstarter is an unusually clean public
+proxy: thousands of comparable ventures, each with a small set of choices fixed at launch and an
+unambiguous binary outcome.
+
+What transfers to a financial-services setting is less the Kickstarter numbers than the method:
+
+- **Leakage discipline.** The headline finding here is that an ~80% accuracy benchmark collapsed to
+  ~70% once post-launch columns were removed. In any deployed risk model, a feature that is only
+  observable after the decision point produces exactly this kind of flattering, useless score —
+  finding it before deployment is the whole job.
+- **Scoring is not enough; the decision needs an action.** A probability alone does not tell anyone
+  what to do. The Milestone 4 layer separates *actionable* levers from *fixed* context, bounds every
+  recommendation to a realistic range, and surfaces peer benchmarks — the pattern behind any
+  risk-mitigation or advisory product.
+- **Explainability as a requirement, not a nice-to-have.** SHAP attributions are checked
+  automatically against the independent EDA findings, so the model's reasoning is auditable rather
+  than asserted — the standard a regulated institution would apply.
+- **Honest uncertainty.** The limitations section states plainly what the model cannot support
+  (causal claims, calibrated absolute probabilities, post-2012 generalization), which is the
+  information a decision-maker actually needs in order to use a score responsibly.
+
 ---
 
 ## Data Exploration
