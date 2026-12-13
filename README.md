@@ -505,6 +505,30 @@ Notebook: `notebooks/kickstarter_recommendations.ipynb`. Code: `src/recommender.
 
 ---
 
+## Discussion and Reflection
+
+### What worked
+
+- **Treating leakage detection as a first-class task.** Running correlations against the label
+  *before* modeling is what surfaced `funded percentage` (ρ = 0.86), `backers` (0.72), `pledged`
+  (0.70) and `updates` (0.55). Had modeling started first, the ~80% number would have looked like
+  success and the project would have shipped a model that cannot run before launch.
+- **Letting the EDA drive the model class.** The within-category goal correlations (−0.30 to −0.13)
+  predicted that interactions matter, and the collinearity findings predicted that a plain linear
+  model would struggle — both of which held up, and the tree ensembles were chosen on that evidence
+  rather than by default.
+- **Using effect sizes instead of p-values.** At 38,492 rows everything is significant at p < 0.01,
+  so the significance tests were worthless for ranking. Cramér's V and rank-biserial correlation
+  produced a ranking that the model's SHAP ordering later independently reproduced.
+- **Separating actionable knobs from fixed context.** This one design decision is what made the
+  recommendations credible. The model is free to use category, subcategory, and state; the
+  recommender is structurally incapable of telling a creator to move to New York.
+- **Keeping heavy computation in `src/` and the write-ups in notebooks.** Caching the hyperparameter
+  searches to `models/` turned a ~20-minute run into seconds, which made iteration on the
+  recommendation layer practical.
+
+---
+
 ## Next Steps
 
 - Refresh with post-2012 Kickstarter data and re-check whether the same drivers hold.
