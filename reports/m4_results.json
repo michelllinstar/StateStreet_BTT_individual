@@ -1,0 +1,565 @@
+{
+  "task1_at_risk_definition": {
+    "chosen_threshold": {
+      "success_prob_cutoff": 0.4283,
+      "flagged_precision": 0.8001126126126126,
+      "flagged_recall": 0.5456989247311828,
+      "flagged_f1": 0.6488584474885845,
+      "min_precision_target": 0.8
+    },
+    "threshold_sweep_validation": [
+      {
+        "cutoff": 0.2,
+        "share_flagged": 0.11292848442665739,
+        "precision_of_flag": 0.9275808936825886,
+        "recall_of_failures": 0.23118279569892472
+      },
+      {
+        "cutoff": 0.25,
+        "share_flagged": 0.15033930746476423,
+        "precision_of_flag": 0.9027777777777778,
+        "recall_of_failures": 0.2995391705069124
+      },
+      {
+        "cutoff": 0.3,
+        "share_flagged": 0.19123020706455543,
+        "precision_of_flag": 0.8817106460418562,
+        "recall_of_failures": 0.3721198156682028
+      },
+      {
+        "cutoff": 0.35,
+        "share_flagged": 0.234035148773273,
+        "precision_of_flag": 0.8542750929368029,
+        "recall_of_failures": 0.4412442396313364
+      },
+      {
+        "cutoff": 0.4,
+        "share_flagged": 0.28032016704367496,
+        "precision_of_flag": 0.8255741775294848,
+        "recall_of_failures": 0.510752688172043
+      },
+      {
+        "cutoff": 0.45,
+        "share_flagged": 0.33060727336001394,
+        "precision_of_flag": 0.7878947368421053,
+        "recall_of_failures": 0.5748847926267281
+      },
+      {
+        "cutoff": 0.5,
+        "share_flagged": 0.3901165825648164,
+        "precision_of_flag": 0.7488849241748439,
+        "recall_of_failures": 0.6447772657450077
+      },
+      {
+        "cutoff": 0.55,
+        "share_flagged": 0.4445797807551766,
+        "precision_of_flag": 0.7146771037181996,
+        "recall_of_failures": 0.7012288786482335
+      },
+      {
+        "cutoff": 0.6,
+        "share_flagged": 0.5160953540977902,
+        "precision_of_flag": 0.6702629804450438,
+        "recall_of_failures": 0.7634408602150538
+      }
+    ],
+    "tiers": {
+      "High risk": "P(success) < 0.43",
+      "Medium risk": "0.43 <= P(success) < 0.60",
+      "Low risk": "P(success) >= 0.60"
+    },
+    "tier_distribution_validation": {
+      "Low risk": 0.4839,
+      "High risk": 0.309,
+      "Medium risk": 0.2071
+    }
+  },
+  "task2_feature_policy": {
+    "actionable": {
+      "goal": {
+        "label": "Funding goal",
+        "min": 500.0,
+        "max": 1000000.0,
+        "max_relative_drop": 0.6,
+        "unit": "$"
+      },
+      "duration_days": {
+        "label": "Campaign duration",
+        "min": 1.0,
+        "max": 60.0,
+        "unit": "days"
+      },
+      "n_reward_tiers": {
+        "label": "Number of reward tiers",
+        "min": 1,
+        "max": 20,
+        "unit": "tiers"
+      },
+      "reward_min": {
+        "label": "Cheapest reward price",
+        "min": 1.0,
+        "max": 100.0,
+        "unit": "$"
+      },
+      "reward_max": {
+        "label": "Most expensive reward price",
+        "min": 10.0,
+        "max": 10000.0,
+        "unit": "$"
+      },
+      "launch_month": {
+        "label": "Launch month",
+        "min": 1,
+        "max": 12,
+        "unit": "month"
+      },
+      "launch_dow": {
+        "label": "Launch day of week",
+        "min": 0,
+        "max": 6,
+        "unit": "weekday"
+      }
+    },
+    "fixed": [
+      "category",
+      "subcategory",
+      "state",
+      "launch_year"
+    ],
+    "notes": [
+      "Only actionable knobs are ever turned into a recommendation.",
+      "Derived features (goal_per_day, backers_needed_at_mean_reward, reward_min_to_goal, is_default_30d, tiers_per_week, goal_vs_*_median) are recomputed from the knobs, so a what-if change propagates consistently instead of leaving the row incoherent.",
+      "Goals are never recommended below $500 or below 40% of the creator's own goal; duration stays within 1-60 days."
+    ]
+  },
+  "at_risk_population_test": {
+    "n_test": 5747,
+    "n_flagged": 1725,
+    "share_flagged": 0.3001566034452758,
+    "actual_failure_rate_among_flagged": 0.7460869565217392,
+    "actual_failure_rate_overall": 0.45310596833130334
+  },
+  "task3_peer_benchmarking_example": {
+    "campaign": {
+      "category": "Film & Video",
+      "subcategory": "Webseries",
+      "state": "TX",
+      "goal": 7501.0000000000055,
+      "duration_days": 30.0,
+      "n_reward_tiers": 6,
+      "reward_min": 10.0,
+      "reward_max": 5000.0,
+      "launch_year": 2011,
+      "launch_month": 9,
+      "launch_dow": 1,
+      "reward_prices": null
+    },
+    "sentences": [
+      "Successful Webseries campaigns most similar to yours average a $5,001 goal over 30 days with 8 reward tiers; yours is $7,501 over 30 days with 6 tiers.",
+      "Successful peers offer about 8 reward tiers; you offer 6."
+    ],
+    "stats": {
+      "peer_level": "subcategory",
+      "successful_peers_all": {
+        "n": 278,
+        "goal_median": 3000.9999999999995,
+        "goal_mean": 3128.1192103498374,
+        "duration_median": 30.0,
+        "n_reward_tiers_median": 8.0,
+        "reward_min_median": 5.0,
+        "reward_max_median": 1000.0
+      },
+      "successful_peers_nearest": {
+        "n": 50,
+        "goal_median": 5001.000000000003,
+        "goal_mean": 5396.520934569174,
+        "duration_median": 30.0,
+        "n_reward_tiers_median": 8.0,
+        "reward_min_median": 5.0,
+        "reward_max_median": 2000.0
+      },
+      "niche_success_rate": 0.40406976744186046,
+      "yours": {
+        "goal": 7501.0000000000055,
+        "duration_days": 30.0,
+        "n_reward_tiers": 6,
+        "reward_min": 10.0,
+        "reward_max": 5000.0
+      }
+    }
+  },
+  "task4_what_if": {
+    "example_curves": {
+      "goal": {
+        "goal": [
+          3000.0,
+          3342.0,
+          3722.0,
+          4146.0,
+          4618.0,
+          5144.0,
+          5729.0,
+          6381.0,
+          7107.0,
+          7916.0,
+          8817.0,
+          9821.0,
+          10939.0,
+          12184.0,
+          13571.0,
+          15116.0,
+          16836.0,
+          18753.0
+        ],
+        "success_prob": [
+          0.3630266487598419,
+          0.355753093957901,
+          0.3244490325450897,
+          0.31391966342926025,
+          0.3137854337692261,
+          0.2619056701660156,
+          0.2517567276954651,
+          0.2482205629348755,
+          0.2263972908258438,
+          0.2285231053829193,
+          0.19839760661125183,
+          0.18764901161193848,
+          0.21331901848316193,
+          0.18173350393772125,
+          0.130400151014328,
+          0.12620876729488373,
+          0.1168363094329834,
+          0.1016944870352745
+        ]
+      },
+      "duration_days": {
+        "duration_days": [
+          1.0,
+          3.4583333333333335,
+          5.916666666666667,
+          8.375,
+          10.833333333333334,
+          13.291666666666668,
+          15.75,
+          18.208333333333336,
+          20.666666666666668,
+          23.125,
+          25.583333333333336,
+          28.041666666666668,
+          30.5,
+          32.958333333333336,
+          35.41666666666667,
+          37.875,
+          40.333333333333336,
+          42.79166666666667,
+          45.25,
+          47.708333333333336,
+          50.16666666666667,
+          52.625,
+          55.083333333333336,
+          57.54166666666667,
+          60.0
+        ],
+        "success_prob": [
+          0.35444706678390503,
+          0.35444706678390503,
+          0.37186577916145325,
+          0.3530457019805908,
+          0.34678560495376587,
+          0.3451453745365143,
+          0.35895803570747375,
+          0.36474400758743286,
+          0.352092444896698,
+          0.3502485156059265,
+          0.3501705229282379,
+          0.32942402362823486,
+          0.28743287920951843,
+          0.2980809211730957,
+          0.2631584405899048,
+          0.22321055829524994,
+          0.2089751809835434,
+          0.2083023339509964,
+          0.1960793137550354,
+          0.20366771519184113,
+          0.2004149854183197,
+          0.195618137717247,
+          0.1961294710636139,
+          0.19263972342014313,
+          0.16068032383918762
+        ]
+      },
+      "n_reward_tiers": {
+        "n_reward_tiers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "success_prob": [
+          0.03078335151076317,
+          0.06305952370166779,
+          0.09084902703762054,
+          0.12055313587188721,
+          0.15891101956367493,
+          0.2209159880876541,
+          0.3654707968235016,
+          0.3807002007961273,
+          0.47211870551109314,
+          0.5092012882232666,
+          0.5316546559333801,
+          0.5369650721549988,
+          0.5832615494728088,
+          0.610062837600708,
+          0.6135537028312683,
+          0.6357032656669617,
+          0.6522904634475708,
+          0.6591508388519287,
+          0.6606577038764954,
+          0.6637844443321228
+        ]
+      },
+      "reward_min": {
+        "reward_min": [
+          1.0,
+          5.125,
+          9.25,
+          13.375,
+          17.5,
+          21.625,
+          25.75,
+          29.875,
+          34.0,
+          38.125,
+          42.25,
+          46.375,
+          50.5,
+          54.625,
+          58.75,
+          62.875,
+          67.0,
+          71.125,
+          75.25,
+          79.375,
+          83.5,
+          87.625,
+          91.75,
+          95.875,
+          100.0
+        ],
+        "success_prob": [
+          0.14867161214351654,
+          0.21756941080093384,
+          0.2110910266637802,
+          0.22828994691371918,
+          0.23811790347099304,
+          0.24037815630435944,
+          0.24037815630435944,
+          0.2419118583202362,
+          0.2417214959859848,
+          0.24046584963798523,
+          0.24287068843841553,
+          0.24138906598091125,
+          0.23534303903579712,
+          0.23534303903579712,
+          0.23534303903579712,
+          0.2296113669872284,
+          0.2160758227109909,
+          0.2160758227109909,
+          0.2160758227109909,
+          0.21942706406116486,
+          0.21593116223812103,
+          0.21593116223812103,
+          0.21547763049602509,
+          0.2190292477607727,
+          0.2190292477607727
+        ]
+      }
+    },
+    "example_counterfactual": {
+      "n_changes": 1,
+      "changes": [
+        {
+          "feature": "n_reward_tiers",
+          "new_value": 15,
+          "description": "offer 15 reward tiers"
+        }
+      ],
+      "base_prob": 0.2209159880876541,
+      "new_prob": 0.6135537028312683,
+      "reached_target": true
+    },
+    "single_change_top10": [
+      {
+        "feature": "n_reward_tiers",
+        "new_value": 15.0,
+        "change": "offer 15 reward tiers",
+        "success_prob": 0.6135537028312683,
+        "gain": 0.3926377147436142
+      },
+      {
+        "feature": "n_reward_tiers",
+        "new_value": 14.0,
+        "change": "offer 14 reward tiers",
+        "success_prob": 0.610062837600708,
+        "gain": 0.3891468495130539
+      },
+      {
+        "feature": "n_reward_tiers",
+        "new_value": 13.0,
+        "change": "offer 13 reward tiers",
+        "success_prob": 0.5832615494728088,
+        "gain": 0.3623455613851547
+      },
+      {
+        "feature": "n_reward_tiers",
+        "new_value": 12.0,
+        "change": "offer 12 reward tiers",
+        "success_prob": 0.5369650721549988,
+        "gain": 0.31604908406734467
+      },
+      {
+        "feature": "n_reward_tiers",
+        "new_value": 11.0,
+        "change": "offer 11 reward tiers",
+        "success_prob": 0.5316546559333801,
+        "gain": 0.310738667845726
+      },
+      {
+        "feature": "n_reward_tiers",
+        "new_value": 10.0,
+        "change": "offer 10 reward tiers",
+        "success_prob": 0.5092012882232666,
+        "gain": 0.2882853001356125
+      },
+      {
+        "feature": "n_reward_tiers",
+        "new_value": 9.0,
+        "change": "offer 9 reward tiers",
+        "success_prob": 0.47211870551109314,
+        "gain": 0.251202717423439
+      },
+      {
+        "feature": "n_reward_tiers",
+        "new_value": 8.0,
+        "change": "match the successful-peer 8 reward tiers",
+        "success_prob": 0.3807002007961273,
+        "gain": 0.1597842127084732
+      },
+      {
+        "feature": "n_reward_tiers",
+        "new_value": 8.0,
+        "change": "offer 8 reward tiers",
+        "success_prob": 0.3807002007961273,
+        "gain": 0.1597842127084732
+      },
+      {
+        "feature": "n_reward_tiers",
+        "new_value": 7.0,
+        "change": "offer 7 reward tiers",
+        "success_prob": 0.3654707968235016,
+        "gain": 0.14455480873584747
+      }
+    ]
+  },
+  "task5_recommendations": {
+    "cases_analysed": 40,
+    "mean_top_gain_pp": 33.11,
+    "median_top_gain_pp": 33.85,
+    "share_with_any_recommendation": 1.0,
+    "most_common_top_lever": {
+      "n_reward_tiers": 31,
+      "reward_min": 4,
+      "duration_days": 2,
+      "goal": 2,
+      "reward_max": 1
+    },
+    "example_report": "Campaign: Film & Video / Webseries in TX\n  $7,501 goal, 30 days, 6 reward tiers ($10-$5,000)\nPredicted success: 22.1%  ->  High risk (at-risk below 43%)\n\nHow you compare with successful peers:\n  - Successful Webseries campaigns most similar to yours average a $5,001 goal over 30 days with 8 reward tiers; yours is $7,501 over 30 days with 6 tiers.\n  - Successful peers offer about 8 reward tiers; you offer 6.\n\nRanked recommendations (biggest gain first):\n  1. Offer 15 reward tiers - predicted success rises from 22% to 61% (+39.3 percentage points).\n  2. Set the duration to 20 days - predicted success rises from 22% to 36% (+13.8 percentage points).\n  3. Cap the top reward at $1,000 - predicted success rises from 22% to 33% (+10.4 percentage points).\n  4. Lower the goal to $3,751 - predicted success rises from 22% to 32% (+10.4 percentage points).\n  5. Launch in month 1 - predicted success rises from 22% to 28% (+5.5 percentage points).\n\nSmallest combination found (1 change(s)), 22% -> 61%:\n  - Offer 15 reward tiers\n\nNote: the model learns correlation, not causation. Following a recommendation\nraises the predicted probability; it does not guarantee a funded campaign.",
+    "prototype": "app/streamlit_app.py (run: .venv/bin/streamlit run app/streamlit_app.py)"
+  },
+  "task6_evaluation": {
+    "realism_checks": {
+      "n_change_sets": 40,
+      "bound_violations": [],
+      "contradictory_sets": [],
+      "max_changes_per_campaign": 3,
+      "entry_price_raised_against_eda": [
+        {
+          "case": 3,
+          "from": 1.0,
+          "to": 15.0
+        },
+        {
+          "case": 6,
+          "from": 1.0,
+          "to": 20.0
+        },
+        {
+          "case": 12,
+          "from": 1.0,
+          "to": 15.0
+        },
+        {
+          "case": 20,
+          "from": 1.0,
+          "to": 50.0
+        },
+        {
+          "case": 24,
+          "from": 1.0,
+          "to": 50.0
+        },
+        {
+          "case": 25,
+          "from": 1.0,
+          "to": 10.0
+        },
+        {
+          "case": 29,
+          "from": 1.0,
+          "to": 50.0
+        },
+        {
+          "case": 31,
+          "from": 1.0,
+          "to": 15.0
+        }
+      ],
+      "n_entry_price_changes": 8
+    },
+    "eda_consistency": {
+      "share_goal_recs_that_lower_the_goal": 1.0,
+      "share_duration_recs_that_shorten": 1.0,
+      "mean_slope_of_success_vs_log_goal": -0.15863510817624643,
+      "interpretation": "negative slope matches the Milestone 2 finding that higher goals lower success"
+    },
+    "effectiveness_on_sample_at_risk_campaigns": {
+      "share_lifted_above_cutoff": 1.0,
+      "share_reaching_stretch_target": 0.975,
+      "mean_probability_gain_pp": 46.18450523586944,
+      "median_changes_needed": 2.0
+    },
+    "limitations": [
+      "The model learns correlation from 2009-2012 US Kickstarter data; a recommendation raises the predicted probability but cannot guarantee real-world funding.",
+      "Unobserved drivers (video quality, creator audience, press, product appeal) are not in the data, so part of success is simply unexplainable here.",
+      "Lowering a goal raises predicted success partly because small goals historically succeeded more often - it also lowers the money raised if funded, a trade-off the model does not see.",
+      "Peer benchmarks are descriptive: successful peers chose those settings, which does not prove the settings caused success (survivorship).",
+      "Platform behaviour has changed since 2012, so absolute probabilities should be read as relative risk scores, not calibrated forecasts."
+    ]
+  }
+}
