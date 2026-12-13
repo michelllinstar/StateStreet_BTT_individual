@@ -14,12 +14,15 @@ Trains the selected Milestone 3 XGBoost configuration four ways:
   4. + both            - the feature set the original benchmark effectively had
 
 Run:  PYTHONPATH=src python src/leakage_experiment.py
-Writes reports/leakage_experiment.csv and figures/leakage_auc.png
+Writes reports/leakage_experiment.csv, figures/leakage_auc.png, and
+models/final_model_leaky.joblib (the "+ both" model, used by the comparison app).
 """
 from __future__ import annotations
 
 import json
 from pathlib import Path
+
+import joblib
 
 import matplotlib
 matplotlib.use("Agg")
@@ -36,6 +39,7 @@ import data_setup as ds
 ROOT = Path(__file__).resolve().parents[1]
 REPORTS = ROOT / "reports"
 FIGURES = ROOT / "figures"
+MODELS = ROOT / "models"
 
 # The configuration RandomizedSearchCV selected in Milestone 3, held fixed so the only
 # thing varying between runs is the feature set.
@@ -98,6 +102,16 @@ def main() -> None:
             "test_avg_precision": round(average_precision_score(yte, prob), 4),
         })
         curves[label] = roc_curve(yte, prob)
+
+        if extra == ["updates", "update_frequency"]:
+            # Saved so app/streamlit_app_with_updates.py can show the leaked model
+            # side by side with the honest one. Same bundle shape as final_model.joblib.
+            MODELS.mkdir(exist_ok=True)
+            joblib.dump({"pipeline": final, "features": cols, "numeric": numeric,
+                         "categorical": categorical,
+                         "model_name": "XGBoost (tuned, WITH post-launch updates)",
+                         "leaky": True, "leaky_columns": list(extra)},
+                        MODELS / "final_model_leaky.joblib")
         print(f"{label:<30} cv {cv_auc:.4f}  val {va_auc:.4f}  test {rows[-1]['test_roc_auc']:.4f}")
 
     out = pd.DataFrame(rows)
@@ -139,7 +153,8 @@ def main() -> None:
 
     print(f"\nROC-AUC inflation from leakage: +{summary['roc_auc_inflation']:.4f}")
     print(f"Accuracy inflation from leakage: +{summary['accuracy_inflation']:.4f}")
-    print("Wrote reports/leakage_experiment.{csv,json} and figures/leakage_auc.png")
+    print("Wrote reports/leakage_experiment.{csv,json}, figures/leakage_auc.png,")
+    print("      and models/final_model_leaky.joblib")
 
 
 if __name__ == "__main__":
