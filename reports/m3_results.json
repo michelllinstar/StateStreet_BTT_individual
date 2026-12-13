@@ -1,0 +1,415 @@
+{
+  "task1_splits": {
+    "stratified": {
+      "train": {
+        "n": 26819,
+        "success_rate": 0.5469256870129385
+      },
+      "val": {
+        "n": 5747,
+        "success_rate": 0.5468940316686967
+      },
+      "test": {
+        "n": 5747,
+        "success_rate": 0.5468940316686967
+      }
+    },
+    "time_based": {
+      "train": {
+        "n": 26821,
+        "success_rate": 0.5534096416986689,
+        "launch_from": "2009-04-21",
+        "launch_to": "2011-12-19"
+      },
+      "val": {
+        "n": 5746,
+        "success_rate": 0.5337626174730247,
+        "launch_from": "2011-12-19",
+        "launch_to": "2012-03-05"
+      },
+      "test": {
+        "n": 5746,
+        "success_rate": 0.5297598329272537,
+        "launch_from": "2012-03-05",
+        "launch_to": "2012-05-29"
+      }
+    },
+    "cv": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42) on the training split",
+    "leakage_controls": {
+      "dropped_leaky_features": [
+        "updates",
+        "update_frequency"
+      ],
+      "scaler_and_encoder": "fit inside a Pipeline on training folds only",
+      "rare_subcategory_map": "counted on train, replayed on val/test"
+    },
+    "class_balance_note": "success rate 0.547 - close to balanced, so class_weight is tested but SMOTE is not required"
+  },
+  "task2_baselines": [
+    {
+      "model": "Majority class (baseline)",
+      "accuracy": 0.5468940316686967,
+      "precision": 0.5468940316686967,
+      "recall": 1.0,
+      "f1": 0.7070866141732284,
+      "roc_auc": 0.5,
+      "avg_precision": 0.5468940316686967,
+      "fit_seconds": 0.06120586395263672
+    },
+    {
+      "model": "Logistic Regression (baseline)",
+      "accuracy": 0.7048895075691666,
+      "precision": 0.7097709481008988,
+      "recall": 0.7788736875596564,
+      "f1": 0.7427184466019418,
+      "roc_auc": 0.7591358261818988,
+      "avg_precision": 0.7548296913725608,
+      "fit_seconds": 0.1614220142364502,
+      "cv_accuracy": 0.7026362099635097,
+      "cv_accuracy_std": 0.003068188011894496,
+      "cv_precision": 0.7090809260960839,
+      "cv_precision_std": 0.00429615872134532,
+      "cv_recall": 0.7738621069367662,
+      "cv_recall_std": 0.006038738172785366,
+      "cv_f1": 0.7400298500360242,
+      "cv_f1_std": 0.0025373026535425868,
+      "cv_roc_auc": 0.761835772541724,
+      "cv_roc_auc_std": 0.005295859676167288
+    }
+  ],
+  "task3_feature_selection": {
+    "mutual_information": {
+      "goal_vs_category_median": 0.0546,
+      "backers_needed_at_mean_reward": 0.0525,
+      "goal_vs_subcategory_median": 0.0523,
+      "goal_x_duration": 0.0394,
+      "goal_log": 0.0387,
+      "goal_per_day": 0.0385,
+      "tiers_per_week": 0.0323,
+      "reward_mean": 0.0293,
+      "reward_min_to_goal": 0.0202,
+      "duration_days": 0.0189,
+      "reward_spread": 0.0181,
+      "reward_max": 0.0162,
+      "n_reward_tiers": 0.0128,
+      "reward_median": 0.0079,
+      "reward_min": 0.0049,
+      "launch_year": 0.0018,
+      "launch_month": 0.0,
+      "launch_dow": 0.0,
+      "launch_quarter": 0.0,
+      "is_default_30d": 0.0
+    },
+    "l1_zeroed_features": [
+      "cat__category_Art",
+      "cat__category_Dance",
+      "cat__category_Design",
+      "cat__category_Film & Video",
+      "cat__category_Games",
+      "cat__category_Technology",
+      "cat__category_Theater",
+      "cat__state_AK",
+      "cat__state_AL",
+      "cat__state_AR",
+      "cat__state_CO",
+      "cat__state_CT",
+      "cat__state_DE",
+      "cat__state_HI",
+      "cat__state_IA",
+      "cat__state_ID",
+      "cat__state_KY",
+      "cat__state_MD",
+      "cat__state_ME",
+      "cat__state_MO",
+      "cat__state_MS",
+      "cat__state_MT",
+      "cat__state_NC",
+      "cat__state_NE",
+      "cat__state_NH",
+      "cat__state_NM",
+      "cat__state_RI",
+      "cat__state_SC",
+      "cat__state_SD",
+      "cat__state_TX",
+      "cat__state_UT",
+      "cat__state_WI",
+      "cat__state_WV",
+      "cat__state_infrequent_sklearn",
+      "cat__subcategory_Art",
+      "cat__subcategory_Board & Card Games",
+      "cat__subcategory_Design",
+      "cat__subcategory_Design - Other",
+      "cat__subcategory_Games",
+      "cat__subcategory_Journalism",
+      "cat__subcategory_Pop",
+      "cat__subcategory_Product Design",
+      "cat__subcategory_Publishing",
+      "cat__subcategory_Publishing - Other",
+      "cat__subcategory_Rock",
+      "cat__subcategory_Sculpture",
+      "cat__subcategory_Technology - Other",
+      "cat__subcategory_World Music",
+      "num__goal_vs_category_median",
+      "num__launch_month",
+      "num__reward_spread"
+    ],
+    "rfecv_selected_numeric": [
+      "goal_log",
+      "duration_days",
+      "n_reward_tiers",
+      "reward_mean",
+      "reward_median",
+      "reward_spread",
+      "goal_per_day",
+      "backers_needed_at_mean_reward",
+      "reward_min_to_goal",
+      "launch_month",
+      "goal_vs_category_median",
+      "goal_vs_subcategory_median",
+      "goal_x_duration",
+      "tiers_per_week"
+    ],
+    "rfecv_n_selected": 14,
+    "ablations_logreg_validation": {
+      "no_interactions_no_grouping": {
+        "val_roc_auc": 0.7598145587712777,
+        "val_f1": 0.7429352780309936,
+        "n_numeric": 16
+      },
+      "interactions_only": {
+        "val_roc_auc": 0.7599452957416891,
+        "val_f1": 0.7418226076373041,
+        "n_numeric": 20
+      },
+      "grouping_only": {
+        "val_roc_auc": 0.7590234168241621,
+        "val_f1": 0.7427877315517765,
+        "n_numeric": 16
+      },
+      "interactions_plus_grouping": {
+        "val_roc_auc": 0.7591358261818988,
+        "val_f1": 0.7427184466019418,
+        "n_numeric": 20
+      }
+    },
+    "removed_as_leaking": [
+      "updates",
+      "update_frequency"
+    ]
+  },
+  "task4_tuning": {
+    "Random Forest (tuned)": {
+      "best_params": {
+        "clf__n_estimators": "350",
+        "clf__min_samples_leaf": "1",
+        "clf__max_features": "sqrt",
+        "clf__max_depth": "20",
+        "clf__class_weight": "balanced"
+      },
+      "best_cv_roc_auc": 0.7668506534300844
+    },
+    "XGBoost (tuned)": {
+      "best_params": {
+        "clf__subsample": "0.85",
+        "clf__reg_lambda": "5.0",
+        "clf__n_estimators": "600",
+        "clf__min_child_weight": "10",
+        "clf__max_depth": "5",
+        "clf__learning_rate": "0.03",
+        "clf__colsample_bytree": "0.6"
+      },
+      "best_cv_roc_auc": 0.7769115479863856
+    },
+    "LightGBM (tuned)": {
+      "best_params": {
+        "clf__subsample": "0.9",
+        "clf__num_leaves": "15",
+        "clf__n_estimators": "600",
+        "clf__min_child_samples": "50",
+        "clf__learning_rate": "0.05",
+        "clf__colsample_bytree": "0.8"
+      },
+      "best_cv_roc_auc": 0.7747674290399704
+    }
+  },
+  "task5_comparison": {
+    "validation_table": [
+      {
+        "model": "Majority class (baseline)",
+        "accuracy": 0.5468940316686967,
+        "precision": 0.5468940316686967,
+        "recall": 1.0,
+        "f1": 0.7070866141732284,
+        "roc_auc": 0.5,
+        "avg_precision": 0.5468940316686967,
+        "fit_seconds": 0.06120586395263672,
+        "cv_accuracy": NaN,
+        "cv_accuracy_std": NaN,
+        "cv_precision": NaN,
+        "cv_precision_std": NaN,
+        "cv_recall": NaN,
+        "cv_recall_std": NaN,
+        "cv_f1": NaN,
+        "cv_f1_std": NaN,
+        "cv_roc_auc": NaN,
+        "cv_roc_auc_std": NaN
+      },
+      {
+        "model": "Logistic Regression (baseline)",
+        "accuracy": 0.7048895075691666,
+        "precision": 0.7097709481008988,
+        "recall": 0.7788736875596564,
+        "f1": 0.7427184466019418,
+        "roc_auc": 0.7591358261818988,
+        "avg_precision": 0.7548296913725608,
+        "fit_seconds": 0.1614220142364502,
+        "cv_accuracy": 0.7026362099635097,
+        "cv_accuracy_std": 0.003068188011894496,
+        "cv_precision": 0.7090809260960839,
+        "cv_precision_std": 0.00429615872134532,
+        "cv_recall": 0.7738621069367662,
+        "cv_recall_std": 0.006038738172785366,
+        "cv_f1": 0.7400298500360242,
+        "cv_f1_std": 0.0025373026535425868,
+        "cv_roc_auc": 0.761835772541724,
+        "cv_roc_auc_std": 0.005295859676167288
+      },
+      {
+        "model": "Random Forest (tuned)",
+        "accuracy": 0.7047155037410823,
+        "precision": 0.7155635062611807,
+        "recall": 0.7636016544702513,
+        "f1": 0.7388025242419578,
+        "roc_auc": 0.7570563752478505,
+        "avg_precision": 0.7658211753717369,
+        "fit_seconds": 1.5554289817810059,
+        "cv_accuracy": 0.7062155657366191,
+        "cv_accuracy_std": 0.006008606087738678,
+        "cv_precision": 0.7157712931131267,
+        "cv_precision_std": 0.007754162418145239,
+        "cv_recall": 0.767930660460347,
+        "cv_recall_std": 0.004161781114105266,
+        "cv_f1": 0.7408998792809431,
+        "cv_f1_std": 0.0039581008450516085,
+        "cv_roc_auc": 0.7668506534300844,
+        "cv_roc_auc_std": 0.0066519644861434786
+      },
+      {
+        "model": "XGBoost (tuned)",
+        "accuracy": 0.711675656864451,
+        "precision": 0.7113196814562003,
+        "recall": 0.7957365574292078,
+        "f1": 0.7511638384141763,
+        "roc_auc": 0.7716155863883021,
+        "avg_precision": 0.779069822890547,
+        "fit_seconds": 1.5949211120605469,
+        "cv_accuracy": 0.7141204552473288,
+        "cv_accuracy_std": 0.0045175882412028965,
+        "cv_precision": 0.7101468195926486,
+        "cv_precision_std": 0.005154164858183475,
+        "cv_recall": 0.8065855689587332,
+        "cv_recall_std": 0.006525963020072906,
+        "cv_f1": 0.7552735169902377,
+        "cv_f1_std": 0.0036327962902376085,
+        "cv_roc_auc": 0.7769115479863856,
+        "cv_roc_auc_std": 0.005663695304726744
+      },
+      {
+        "model": "LightGBM (tuned)",
+        "accuracy": 0.707673568818514,
+        "precision": 0.707871554418869,
+        "recall": 0.792554883868915,
+        "f1": 0.7478234764335034,
+        "roc_auc": 0.7683106290867522,
+        "avg_precision": 0.7751051847648934,
+        "fit_seconds": 2.253803014755249,
+        "cv_accuracy": 0.7138223233376202,
+        "cv_accuracy_std": 0.0047186643461434,
+        "cv_precision": 0.7119673523618308,
+        "cv_precision_std": 0.005300398889128418,
+        "cv_recall": 0.8007910129218532,
+        "cv_recall_std": 0.006976726723605001,
+        "cv_f1": 0.753743265603493,
+        "cv_f1_std": 0.003933006709235748,
+        "cv_roc_auc": 0.7747674290399704,
+        "cv_roc_auc_std": 0.006210558525668624
+      }
+    ],
+    "selected_model": "XGBoost (tuned)",
+    "selection_rationale": "highest cross-validated ROC-AUC on the training split; gradient boosting also fits in seconds, so there is no practical cost over the simpler models",
+    "held_out_test": {
+      "accuracy": 0.7015834348355664,
+      "precision": 0.6986644407345576,
+      "recall": 0.7989182309895004,
+      "f1": 0.7454356538518628,
+      "roc_auc": 0.7680371811056487,
+      "avg_precision": 0.7810152023984782
+    },
+    "time_split_test": {
+      "accuracy": 0.7192829794639749,
+      "precision": 0.7001398601398602,
+      "recall": 0.8222733245729303,
+      "f1": 0.756307599335247,
+      "roc_auc": 0.7894698383734831,
+      "avg_precision": 0.7836547838815864
+    }
+  },
+  "task6_interpretability": {
+    "top_importances": {
+      "cat__category_Music": 0.04969999939203262,
+      "num__goal_log": 0.03629999980330467,
+      "cat__category_Publishing": 0.030899999663233757,
+      "num__backers_needed_at_mean_reward": 0.030899999663233757,
+      "cat__category_Theater": 0.026499999687075615,
+      "cat__state_NY": 0.026499999687075615,
+      "cat__state_FL": 0.02419999986886978,
+      "cat__subcategory_Theater": 0.023600000888109207,
+      "cat__category_Fashion": 0.021700000390410423,
+      "cat__subcategory_Fashion": 0.0215000007301569,
+      "num__tiers_per_week": 0.020099999383091927,
+      "num__n_reward_tiers": 0.01940000057220459,
+      "cat__category_Dance": 0.017999999225139618,
+      "num__goal_vs_category_median": 0.017899999395012856,
+      "cat__subcategory_Dance": 0.016699999570846558
+    },
+    "top_shap_mean_abs": {
+      "num__tiers_per_week": 0.2694999873638153,
+      "num__goal_log": 0.20980000495910645,
+      "num__n_reward_tiers": 0.19789999723434448,
+      "num__backers_needed_at_mean_reward": 0.18369999527931213,
+      "num__reward_min_to_goal": 0.16339999437332153,
+      "cat__state_NY": 0.14419999718666077,
+      "cat__category_Music": 0.13590000569820404,
+      "num__reward_mean": 0.0966000035405159,
+      "num__goal_per_day": 0.09570000320672989,
+      "num__reward_median": 0.09000000357627869,
+      "num__goal_vs_category_median": 0.0706000030040741,
+      "cat__category_Publishing": 0.06830000132322311,
+      "num__duration_days": 0.05480000004172325,
+      "num__goal_vs_subcategory_median": 0.051600001752376556,
+      "num__is_default_30d": 0.044599998742341995
+    },
+    "eda_direction_checks": {
+      "goal_log": {
+        "expected_direction": "negative",
+        "corr_feature_value_vs_shap": -0.921,
+        "matches_eda": true
+      },
+      "backers_needed_at_mean_reward": {
+        "expected_direction": "negative",
+        "corr_feature_value_vs_shap": -0.1,
+        "matches_eda": true
+      },
+      "n_reward_tiers": {
+        "expected_direction": "positive",
+        "corr_feature_value_vs_shap": 0.9,
+        "matches_eda": true
+      },
+      "duration_days": {
+        "expected_direction": "negative",
+        "corr_feature_value_vs_shap": -0.145,
+        "matches_eda": true
+      }
+    }
+  }
+}
