@@ -1,0 +1,26 @@
+,0
+cat__category_Music,0.049668252
+num__goal_log,0.03634264
+cat__category_Publishing,0.0309334
+num__backers_needed_at_mean_reward,0.030923434
+cat__category_Theater,0.026479447
+cat__state_NY,0.026464652
+cat__state_FL,0.024189811
+cat__subcategory_Theater,0.02357296
+cat__category_Fashion,0.021673806
+cat__subcategory_Fashion,0.021524165
+num__tiers_per_week,0.020087672
+num__n_reward_tiers,0.019447573
+cat__category_Dance,0.018011946
+num__goal_vs_category_median,0.017917
+cat__subcategory_Dance,0.016711812
+cat__subcategory_Hip-Hop,0.016212096
+cat__subcategory_Video Games,0.015579343
+cat__subcategory_Webseries,0.014968643
+cat__category_Photography,0.01297303
+num__is_default_30d,0.012215887
+cat__subcategory_Short Film,0.012187364
+num__reward_min_to_goal,0.01216684
+cat__subcategory_Photography,0.011513553
+num__goal_per_day,0.011240041
+cat__subcategory_Indie Rock,0.010734378
