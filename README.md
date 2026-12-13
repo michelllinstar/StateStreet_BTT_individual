@@ -356,6 +356,21 @@ Goal × Category terms over plain logistic regression.
 
 Notebook: `notebooks/kickstarter_modeling.ipynb`. Code: `src/data_setup.py`, `src/milestone3_modeling.py`.
 
+### Why these methods
+
+| Choice | Justification |
+|---|---|
+| **Tree ensembles (RF, XGBoost, LightGBM)** as the main candidates | EDA showed the goal penalty is *category-dependent* (within-category ρ ranges −0.30 to −0.13), i.e. genuine interactions. Gradient-boosted trees capture those without hand-specifying every term, and they tolerate the heavy collinearity among the goal-derived features (ρ up to 0.93) that would destabilize a plain linear fit. |
+| **Logistic regression kept as a second baseline** | Cheap, interpretable, and the honest test of whether the ensembles earn their complexity. They beat it by only ~1.5 AUC points — a finding worth reporting, not hiding. |
+| **Majority-class baseline** | At a 54.7% base rate, accuracy is easy to fake. Every model is reported against the 0.547-accuracy / 0.500-AUC floor. |
+| **ROC-AUC for model selection** | Threshold-free and robust on near-balanced classes, so selection is not entangled with the risk cutoff, which is chosen separately in Milestone 4 from a precision constraint. |
+| **`RandomizedSearchCV` over grid search** | Covers a wide hyperparameter space at a fraction of the cost; the ~0.01 AUC spread between the three tuned ensembles indicates the search was not the binding constraint. |
+| **`Pipeline` + `ColumnTransformer` for all preprocessing** | The only reliable way to keep scalers, encoders, and the rare-subcategory map from seeing validation folds. Given that leakage was the project's core problem, this was non-negotiable. |
+| **Stratified *and* chronological splits** | Random splits let a model peek at contemporaneous campaigns. The time-ordered split answers the question that actually matters — does it work on *later* campaigns? |
+| **SHAP for interpretability** | Per-prediction attributions are what the recommendation layer needs ("why is this campaign flagged?"), and they are directly comparable to the EDA, enabling the automated direction checks. Gain importance alone is global and biased toward high-cardinality features. |
+| **No SMOTE / class weighting** | 54.7% / 45.3% needs no correction; resampling would only distort the probabilities the risk tiers depend on. Class weights were tested and did not help. |
+| **Hand-written counterfactual beam search instead of DiCE** | The Milestone 4 bounds (goal ≥ \$500 and ≥ 60% of the creator's own goal, duration 1–60 days) must be enforced *inside* the search; a library that filters afterwards wastes the search budget and can return nothing feasible. |
+
 - **Splits.** Stratified 70/15/15 train/validation/test (success rate 0.547 in all three) plus a
   **chronological** split by `launch_date` as a harder, forward-looking test. Model selection runs
   on 5-fold `StratifiedKFold` over the training split.
