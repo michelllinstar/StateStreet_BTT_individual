@@ -135,6 +135,16 @@ PYTHONPATH=src .venv/bin/streamlit run app/streamlit_app.py # prototype
 
 Crowdfunding creators often set goals and campaign lengths without knowing what tends to work. This project uses past Kickstarter data to (1) predict whether a campaign will succeed and (2) turn the patterns behind successful campaigns into practical advice, such as setting a more realistic goal or a shorter campaign.
 
+**Scope.** U.S. campaigns only, launched 2009–mid-2012, with a resolved outcome (successful or
+failed). The model may use *only* information a creator has fixed before launch; everything
+observable after the campaign goes live is excluded by design. Out of scope: non-U.S. campaigns,
+live/canceled/suspended campaigns, forecasting dollars pledged, and causal claims.
+
+**Goals.**
+1. Predict pre-launch whether a campaign will succeed, using launch-time features only.
+2. Explain *which* settings drive the prediction, and check those explanations against the EDA.
+3. Flag at-risk campaigns and recommend the smallest realistic set of changes that clears the risk zone.
+
 **ML problem type:** supervised binary classification (1 = successful, 0 = failed).
 **Baseline to beat:** 54.7% — always predicting "successful". Classes are near-balanced, so accuracy
 is a meaningful headline metric, reported alongside precision, recall, F1 and ROC-AUC.
