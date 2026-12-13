@@ -527,6 +527,43 @@ Notebook: `notebooks/kickstarter_recommendations.ipynb`. Code: `src/recommender.
   searches to `models/` turned a ~20-minute run into seconds, which made iteration on the
   recommendation layer practical.
 
+### What didn't work, and why
+
+- **The ~80% accuracy target was unreachable, and correctly so.** The honest model lands at 0.702
+  accuracy / 0.768 AUC. The missing 10 points were leakage, not modeling skill. Reporting the lower
+  number was the right call, but it meant abandoning the project's original success criterion
+  mid-stream.
+- **Gradient boosting barely beat logistic regression** — ~1.5 AUC points, with the engineered
+  interactions moving the linear model by under 0.002. The interaction evidence from the EDA was
+  real but weak in aggregate, so most of the signal is close to linear and the ensemble's
+  complexity buys very little.
+- **Reward *prices* turned out to be noise.** Five engineered features (`reward_mean/min/max/
+  median/spread`) were built on the assumption that pricing structure matters; all came in at
+  |ρ| ≤ 0.03 and were dropped. The Welch t-test initially suggested otherwise (`reward_max`:
+  p = 5e-47), which was the \$10,000 censoring in the tail fooling a mean-based test — a useful
+  lesson in trusting the rank-based result when the data is censored.
+- **The +46pp mean predicted gain is a weaker result than it appears.** The counterfactual search
+  optimizes the *model's* score for campaigns that start with very low probabilities, so a large
+  movement is close to guaranteed. It measures model sensitivity, not real-world lift, and is
+  reported that way.
+- **Accuracy plateaued near 0.70 regardless of model or tuning.** The drivers that plausibly
+  dominate real outcomes — video quality, creator audience, press, product appeal — are simply not
+  in the dataset. More modeling effort would not have moved this; more *features* would.
+- **One counterfactual result looked wrong before it looked right.** In 8 of 40 change sets the
+  engine *raises* the cheapest reward price (\$1 → \$10–\$50), which reads as contradicting
+  "low entry price helps." It is actually moving the campaign toward the successful-peer median and
+  away from the \$1 token tier. Catching this required reading the outputs case by case rather than
+  trusting the aggregate evaluation metrics.
+
+### Reflection
+
+The most valuable output of this project is not the 0.768 AUC — it is the documented gap between
+0.80 and 0.70 and the explanation of where it went. A model that scores well on information it
+could not possibly have at decision time is worse than a weaker honest model, because it will be
+trusted. The second lesson is that a probability is not a product: nearly all of the work that makes
+this usable sits in Milestone 4, in deciding what a creator can actually change, what a realistic
+change looks like, and how to say so in a sentence.
+
 ---
 
 ## Next Steps
